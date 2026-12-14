@@ -2397,7 +2397,8 @@ export class SwarmManager {
       this._applyAffix(e, a);
       this._seenAffix(i);               // X15a : première rencontre → bannière
     }
-  }                                       // X15a : PLUS d'étiquette sous l'ennemi
+    bakeEnemyLabel(e); // RÉACTIVÉ (demande user) : cuit le nom « Type ◆Affixe » de l'élite au spawn (le trio proche l'affiche — pickEnemyLabels)
+  }
 
   /** Pose les drapeaux d'un affixe tiré — les KNOBS de la table se lisent ici
    *  (les 5 affixes codés en X3a ; les autres s'ajouteront à ce switch). */
