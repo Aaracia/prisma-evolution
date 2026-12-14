@@ -1055,7 +1055,6 @@ export function enemySpriteOf(type) { return enemySprite(type, 0, false); }
 
 /** X13a : la coque ROUGE d'un tireur qui ANNONCE son tir — Cuite ici, jamais
  *  en combat (« canvas run +0 ») : l'annonce se lit sur la coque elle-même. */
-export function enemyRedSprite(type, rar) { return enemySprite(type, rar, false, true); }
 
 /**
  * Cuit TOUTES les coques au chargement (chaque type × normal/RARETÉ, + la

@@ -6715,15 +6715,6 @@ function fmtMul(n) { return n < 99.95 ? (Math.round(n * 10) / 10).toFixed(1).rep
  *  mantisse ENTIÈRE (pas de décimale, pas d'espace avant le suffixe) : le
  *  texte+ténait à 390 px de large (l'ancien « 376,3 K/442,7 K · ⏱ … » était
  *  COUPÉ — le chrono disparaissait de l'ellipsis). */
-function fmtBar(n) {
-  n = Math.max(0, Math.round(n));
-  if (n < 1000) return String(n);
-  const u = ['K', 'M', 'Md', 'T']; // mêmes crans que fmt() — sans la décimale
-  let v = n, i = -1;
-  while (v >= 1000 && i < u.length + 675) { v /= 1000; i++; }
-  const suf = i < u.length ? u[i] : String.fromCharCode(97 + (((i - u.length) / 26) | 0)) + String.fromCharCode(97 + (i - u.length) % 26);
-  return `${Math.floor(v)}${suf}`;
-}
 
 /** T1c — LE BARÈME D'XP EN UN FOYER (les DEUX paiements l'appellent) : 5 XP de
  *  PARTICIPATION pour toute partie terminée (mort OU saut) + vague ×3
@@ -7922,10 +7913,6 @@ let patOpen = null;                                // le patron dont les cartes 
 
 /** La classe CSS de la forme d'un patron (les accents des noms français
  *  n'entrent PAS dans les classes : « carré » → sh-carre). */
-function patShapeCls(forme) {
-  return forme === 'carré' ? 'sh-carre' : `sh-${forme}`;
-}
-
 function renderPatronColumn() {
   let html = '';
   // X16d — L'ÉVOLUTION ACTIVE EN HAUT DU BUILD : pictogramme CUIT du nouveau

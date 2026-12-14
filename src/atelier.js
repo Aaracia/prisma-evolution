@@ -394,12 +394,6 @@ export function prewarmAtelierSprites() {
 
 /** X24 — blit de l'anneau NOVA centré sur (x, y) au rayon `r` px — le front du
  *  NOVA du BÉLIER n'est qu'UN drawImage étiré (sprite cuit au prewarm). */
-export function drawNovaAt(ctx, x, y, r, alpha) {
-  if (!novaSpr || r <= 0) return;
-  ctx.globalAlpha = alpha;
-  ctx.drawImage(novaSpr.img, x - r, y - r, r * 2, r * 2);
-  ctx.globalAlpha = 1;
-}
 
 /** DESSINE les héros débloqués (bobtement sinusoïdal — zéro allocation).
  *  X18c : MÊME progression que le vaisseau du joueur — dès que la d du cycle

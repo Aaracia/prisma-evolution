@@ -162,7 +162,6 @@ export function bossBaseDps() {
 }
 
 /** La mesure MONO-CIBLE courante, lisible par la sonde (rapports de banc). */
-export function bossMono() { return { dmg: bossDmgAll, sec: bossSecsAll }; }
 
 /** X16i CAUSE 4 — LE RÉGULATEUR ANNUAIT LE GAIN : les PV des ennemis suivent
  *  realDps() ; une évolution double le DPS… et les ennemis doublent leurs PV

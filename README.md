@@ -21,7 +21,8 @@ en géométrie néon sur canvas — pas de moteur, pas d'images de fond : les fo
 sons et la musique sont **générés à la volée**.
 
 - **Mode vertical (portrait 3:4)** — pensé pour la verticale, mobile compris.
-- 3 vies (5 max), redémarrage instantané, **record** sauvé en local.
+- **Deux façons de mourir** : un ennemi qui atteint le bas coûte une **vie** (3, 5 max) ; les tirs ennemis entament une **barre de PV** (en bas à gauche) — vidée, elle coûte une vie puis se refait. Rester hors du feu la régénère lentement.
+- Redémarrage instantané, **record** sauvé en local.
 - Frôler les balles (*graze*) et enchaîner les kills (*combo ×8*) font exploser le score.
 - Un **boss tous les 5 vagues** (8 boss au total), chacun avec sa danse de balles.
 
