@@ -9369,7 +9369,8 @@ function bomTick(wdt) {
     play('bomb');
     shake = Math.max(shake, 0.3);                        // la frappe SECoue
     if (bite) {
-      if (ship.boucliers > 0) { // X16b : LE BOUCLIER ENCAISSE — il saute, l'arc tient
+      if (PDV) { hitShip(3); } // ?pdv : la frappe d'artillerie MORD les PV (lourde — elle est téléguidée, on doit l'esquiver) ; vidée, hitShip prend bouclier puis vie
+      else if (ship.boucliers > 0) { // X16b : LE BOUCLIER ENCAISSE — il saute, l'arc tient
         ship.boucliers--; bShl++; play('shieldHit');
         particles.burst(ship.x, ship.y - 30, POWERUPS.shield.color, 18);
       }
@@ -9844,7 +9845,11 @@ function hitShip(dmg = 1) {
   if (BENCH && !MORTAL) return; // bench standard : invincible — &mortal encaisse pour de vrai
   if (PDV) { // ?pdv — LE COUP MORD LA BARRE DE PV ; vidée, il coûte une vie
     shipHp -= dmg; pvHitDelay = PDV_REGEN_DELAY; pvFlashT = 0.25;
-    if (shipHp <= 0) { shipHp = shipHpMax; dbDeathCause = 'missile'; dbDeathSource = 'tir'; loseLife(); } // la barre crevée = UNE VIE, puis elle se refait
+    if (shipHp <= 0) { // la barre crevée : un BOUCLIER saute à la place d'une vie (X16b), sinon UNE VIE — puis elle se refait
+      shipHp = shipHpMax;
+      if (ship.boucliers > 0) { ship.boucliers--; bShl++; play('shieldHit'); particles.burst(ship.x, ship.y - 30, POWERUPS.shield.color, 22); }
+      else { dbDeathCause = 'missile'; dbDeathSource = 'tir'; loseLife(); }
+    }
   }
   for (let i = 0; i < BUS.hurt.length; i++) BUS.hurt[i](); // R3b : ÉPINE / FRÉNÉSIE
   if (treeFx.thorn > 0) { // X11c ÉPINE ASTRALE — le rempart a des dents : l'agneau mord
@@ -13150,6 +13155,7 @@ function update(dt) {
         freeBullet(b); // retiré par compactBullets
         particles.burst(b.x, b.y + 6, BALB_FX[b.fx].col, 8); // l'éclat de la couleur de l'effet
         applyBalBfx(b.fx, b.owner && b.owner.isBoss ? b.owner : swarm.boss);
+        if (PDV) hitShip(1); // ?pdv : un tir À EFFET mord AUSSI les PV (petit chip) — aucun projectile n'est gratuit
       } else {
         // X3b VAMPIRIQUE : SON tir a mordu le vaisseau → il regagne 20 % de ses
         // PV MAX (la morsure se paie : esquiver l'affame, le toucher le nourrit).
