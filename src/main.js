@@ -1508,6 +1508,39 @@ document.body.dataset.state = state; // pilote l'affichage du HUD (voir style.cs
 let score = 0;
 let best = loadBest();
 let lives = 3; // écrasé au lancement par ship.livesAtStart (voir startOrRestart)
+
+// ——— PDV (PROTOTYPE, flag ?pdv) — BARRE DE PV / BOUCLIER qui encaisse les
+// MISSILES (dégâts variables selon la taille du tir) ; une fois VIDE, le coup
+// suivant coûte UNE VIE (et la barre se refait) ; le GRAZE et le temps la
+// rechargent. Profil par coque. Le BAS (onLand) reste une perte de vie directe.
+// RIEN ne change hors ?pdv.
+const PDV = QS.has('pdv');
+const PDV_BY_HULL = { fleche: 6, ricochet: 9, belier: 13 }; // Éclair fragile · Orbiteur moyen · Braseur tank
+const PDV_REGEN = 0.9;          // PV/s régénérés hors danger
+const PDV_REGEN_DELAY = 2.5;    // s sans coup avant que la regen reparte
+const PDV_GRAZE_HEAL = 0.5;     // PV rendus par frôlement (l'esquive nourrit la barre)
+let shipHp = 0, shipHpMax = 0, pvHitDelay = 0, pvFlashT = 0;
+function pdvDmgOf(b) { const s = ((b && b.w) || 8) + ((b && b.h) || 8); return s >= 32 ? 3 : (s >= 22 ? 2 : 1); }
+function pvTick(wdt) {
+  if (!PDV) return;
+  if (typeof window !== 'undefined') window.__pv = { hp: +shipHp.toFixed(2), max: shipHpMax, lives }; // ?pdv : sonde de réglage
+  if (pvFlashT > 0) pvFlashT -= wdt;
+  if (pvHitDelay > 0) { pvHitDelay -= wdt; return; }
+  if (shipHp < shipHpMax) shipHp = Math.min(shipHpMax, shipHp + PDV_REGEN * wdt);
+}
+function drawPvBar(ctx) {
+  if (!PDV || shipHpMax <= 0) return;
+  const w = 54, h = 6, x = Math.round(ship.x - w / 2), y = Math.round(ship.y - 44); // FLOTTE au-dessus de la coque
+  const f = Math.max(0, shipHp) / shipHpMax;
+  ctx.save();
+  ctx.globalAlpha = 0.95;
+  ctx.fillStyle = 'rgba(8,12,18,0.8)'; ctx.fillRect(x - 1, y - 1, w + 2, h + 2);
+  ctx.fillStyle = f > 0.5 ? '#3ad29f' : (f > 0.25 ? '#ffd166' : '#ff5a5a');
+  ctx.fillRect(x, y, Math.max(0, Math.round(w * f)), h);
+  ctx.strokeStyle = 'rgba(255,255,255,0.3)'; ctx.lineWidth = 1; ctx.strokeRect(x + 0.5, y + 0.5, w, h);
+  if (pvFlashT > 0) { ctx.globalAlpha = 0.6 * (pvFlashT / 0.25); ctx.fillStyle = '#fff'; ctx.fillRect(x, y, w, h); }
+  ctx.restore();
+}
 let runLifeMax = 0; // U2 §b : le PLUS HAUT de vies atteint dans la run — les
                     // silhouettes éteintes de la COQUE se comptent sur CELUI-CI
 let runRevived = false; // X11c : SECOND SOUFFLE — la résurrection ne vient QU'UNE FOIS par run
@@ -6441,6 +6474,7 @@ function startOrRestart() {
 
   const lifeCap = runSpe === 'forteresse' ? MAX_LIVES + 2 : runSpe === 'kamikaze' ? MAX_LIVES + 3 : MAX_LIVES; // ARB7 FORTERESSE (+2) / KAMIKAZE (+3) : LEUR plafond SUIT la spécialité
   lives = Math.max(1, Math.min(lifeCap, ship.livesAtStart + m.lives + (v.lives ?? 0) + (fxNav.vieB ?? 0) - (RUN_HEAT.verre ? 1 : 0))); // COQUE + ORBE/VORTEX − VERRE + ARB1 (la VIE bonus de l'arbre — jamais 0)
+  if (PDV) { shipHpMax = PDV_BY_HULL[ship.hull] ?? 8; shipHp = shipHpMax; pvHitDelay = 0; pvFlashT = 0; } // ?pdv : la barre de PV naît pleine, profil par coque
   if (ESSAI_KIND) { lifeCapB += 4; lives = Math.max(lives, MAX_LIVES + lifeCapB); essaiT = 0; } // ESS1 : confort d'essai — 9 vies AU DÉPART (le plafond des +1 VIE suit)
   pauseHeatEl.textContent = heatPts > 0 ? `🔥 ${heatPts}` : ''; // X15a : la chaleur vit DANS LA PAUSE
   pauseHeatEl.classList.toggle('off', heatPts === 0);
@@ -9804,10 +9838,14 @@ function dflTick(wdt) {
  *  au CONTACT seulement » — les tirs ennemis mordent toujours plus bas). */
 function contactHurt() { if (dflT <= 0) hitShip(); }
 
-function hitShip() {
+function hitShip(dmg = 1) {
   bossFlawless = false; // X13c : ENCAISSER tue le « SANS FAUTE » du boss en cours
   dbWaveHits++;         // DB1 : une MORsure de plus — comptée dans la vague courante
   if (BENCH && !MORTAL) return; // bench standard : invincible — &mortal encaisse pour de vrai
+  if (PDV) { // ?pdv — LE COUP MORD LA BARRE DE PV ; vidée, il coûte une vie
+    shipHp -= dmg; pvHitDelay = PDV_REGEN_DELAY; pvFlashT = 0.25;
+    if (shipHp <= 0) { shipHp = shipHpMax; dbDeathCause = 'missile'; dbDeathSource = 'tir'; loseLife(); } // la barre crevée = UNE VIE, puis elle se refait
+  }
   for (let i = 0; i < BUS.hurt.length; i++) BUS.hurt[i](); // R3b : ÉPINE / FRÉNÉSIE
   if (treeFx.thorn > 0) { // X11c ÉPINE ASTRALE — le rempart a des dents : l'agneau mord
     const t = nearestEnemy(ship.x, ship.y); // X16c : les ÉPINES sont passives
@@ -9863,6 +9901,7 @@ function applyPowerType(type, px = 0, py = 0) {
   if (type === 'life') {
     play('pickGong', 1.25); // les RARES sonnent gong grave (S3.6)
     spawnPickLabel(meta.label, meta.color, px, py - 26);
+    if (PDV) { shipHpMax += 2; shipHp = shipHpMax; } // ?pdv : +2 PV MAX (barre pleine) — bonus de PV du prototype
     if (lives < MAX_LIVES + lifeCapB) lives = Math.min(MAX_LIVES + lifeCapB, lives + 1); // SAUT2b : le plafond SUIT les +2 VIES du CŒUR D'ÉTOILE
     else score += 200; // vies au max : compensé en points
     return;
@@ -12175,6 +12214,7 @@ function update(dt) {
   // PW2 — l'horloge de LA DÉFERLANTE tourne ici (jauge aux kills, vidage doux,
   // déclenchement à pleine jauge) — la SONDE lit `dfl`/`dfa`.
   dflTick(wdt);
+  pvTick(wdt); // ?pdv : regen de la barre de PV hors danger
   balBTick(wdt); // BAL-B : l'horloge des effets pénalisants + la salve des PETITS ennemis du combat de boss (§2)
 
   // SAUT2b — les horloges des SINGULARITÉS tournent ici (ré-armements de vague,
@@ -13080,6 +13120,7 @@ function update(dt) {
         b.grazed = true;
         score += GRAZE_POINTS;
         maintainCombo();
+        if (PDV && shipHp < shipHpMax) shipHp = Math.min(shipHpMax, shipHp + PDV_GRAZE_HEAL); // ?pdv : frôler recharge la barre — l'esquive reste le meilleur jeu
         const gzJust = gDist < gRad / 2;                  // F1 : frôlement « DE JUSTESSE »
         grazeN++;                                         // F1 : compteur de partie (__probe gz)
         raidCharge = Math.min(1, raidCharge + (gzJust ? 0.04 : 0.02) * ultFF()); // F1 : la jauge se remplit — SANS le multiplicateur Pouvoir · SAUT2b : ×2
@@ -13119,7 +13160,7 @@ function update(dt) {
         freeBullet(b); // retiré par compactBullets
         particles.burst(b.x, b.y + 6, POWERUPS.shield.color, 8); // S3 : impact de bouclier
         if (b.sig) sigBite(); // X13c : la signature mord — combo + canon à 50 %
-        hitShip();
+        hitShip(pdvDmgOf(b)); // ?pdv : dégâts selon la taille du tir (défaut 1 hors pdv)
       }
     }
   }
@@ -14920,6 +14961,7 @@ function draw() {
   drawOrbeRings(ctx); // X13a : l'anneau rouge qui se resserre SUR le tireur qui va tirer
   drawBomTarget(ctx); // X16g : la cible de l'artillerie — SOUS le vaisseau (il la porte)
   ship.draw(ctx);
+  if (PDV) drawPvBar(ctx); // ?pdv : la barre de PV / bouclier (HUD) — chaque frame, au-dessus du vaisseau
   // ——— SAUT2b VAISSEAU JUMEAU (JUM1) : le DOUBLE en MIROIR HORIZONTAL (x' = W − x,
   // repère retourné — la technique DE LA zone PRISME MIROIR) qui REJOUÉ LE VRAI
   // RENDU DU VAISSEAU à alpha 0,75 + halo '#9ff0ff' : il SE VOIT enfin. Il ne prend
