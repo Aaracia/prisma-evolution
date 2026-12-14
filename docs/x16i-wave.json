@@ -1,0 +1,392 @@
+{
+ "note": "STAND VAGUES X16i — temps MOYEN de nettoyage des vagues ORDINAIRES 11-14 et 16-19 (bot &aim, bench déterministe, SIMULATION SEULE &norender — plafond 900 s/vague (ws), mur global 1800 s). La vague 10 est une VAGUE DE BOSS (hors fenêtre) ; les vagues de BOSS 15 · 20 sont comptées À PART (bossT). Cible : −35 % minimum avec l'évolution.",
+ "runs": {
+  "fleche|base": {
+   "ship": "fleche",
+   "evo": "",
+   "waveT": {
+    "5": 900
+   },
+   "bossT": {},
+   "stuck": [
+    5
+   ],
+   "early": null,
+   "globalWall": false,
+   "mean": 900,
+   "errs": 0
+  },
+  "traqueur|base": {
+   "ship": "traqueur",
+   "evo": "",
+   "waveT": {
+    "5": 158.6,
+    "6": 22.9,
+    "7": 16.8,
+    "8": 30,
+    "9": 23.9,
+    "10": 460.1,
+    "11": 30.6,
+    "12": 56.8,
+    "13": 22.4,
+    "14": 52.2,
+    "15": 224.5,
+    "16": 40.4,
+    "17": 31.6,
+    "18": 26.5,
+    "19": 16.2,
+    "20": 147.3,
+    "21": 21.9
+   },
+   "bossT": {
+    "10": 460.1,
+    "15": 224.5,
+    "20": 147.3
+   },
+   "stuck": [],
+   "early": null,
+   "globalWall": false,
+   "mean": 40.7,
+   "errs": 0
+  },
+  "ricochet|base": {
+   "ship": "ricochet",
+   "evo": "",
+   "waveT": {
+    "5": 900
+   },
+   "bossT": {},
+   "stuck": [
+    5
+   ],
+   "early": null,
+   "globalWall": false,
+   "mean": 900,
+   "errs": 0
+  },
+  "belier|base": {
+   "ship": "belier",
+   "evo": "",
+   "waveT": {
+    "5": 217.4,
+    "6": 13.4,
+    "7": 18.5,
+    "8": 26.9,
+    "9": 25.1,
+    "10": 81.5,
+    "11": 35.7,
+    "12": 38.5,
+    "13": 37.4,
+    "14": 24.8,
+    "15": 43,
+    "16": 79.8,
+    "17": 221.3,
+    "18": 55.1,
+    "19": 94.5,
+    "20": 323
+   },
+   "bossT": {
+    "10": 81.5,
+    "15": 43,
+    "20": 323
+   },
+   "stuck": [],
+   "early": null,
+   "globalWall": false,
+   "mean": 68.3,
+   "errs": 0
+  },
+  "essaim|base": {
+   "ship": "essaim",
+   "evo": "",
+   "waveT": {
+    "5": 683.6,
+    "6": 15.7,
+    "7": 20.9,
+    "8": 24.4,
+    "9": 23.8,
+    "10": 256.7,
+    "11": 69.6,
+    "12": 115.7,
+    "13": 61.7,
+    "14": 57.7,
+    "15": 124.1,
+    "16": 91.4,
+    "17": 252.1,
+    "18": 157.9,
+    "19": 207.6,
+    "20": 900
+   },
+   "bossT": {
+    "10": 256.7,
+    "15": 124.1,
+    "20": 900
+   },
+   "stuck": [
+    20
+   ],
+   "early": null,
+   "globalWall": false,
+   "mean": 137.1,
+   "errs": 0
+  },
+  "demolisseur|base": {
+   "ship": "demolisseur",
+   "evo": "",
+   "waveT": {
+    "5": 229.2,
+    "6": 18,
+    "7": 24.9,
+    "8": 27.8,
+    "9": 24,
+    "10": 155.5,
+    "11": 20.3,
+    "12": 35.5,
+    "13": 41.3,
+    "14": 51.9,
+    "15": 62.8,
+    "16": 91.3,
+    "17": 78.4,
+    "18": 41,
+    "19": 261.2,
+    "20": 900
+   },
+   "bossT": {
+    "10": 155.5,
+    "15": 62.8,
+    "20": 900
+   },
+   "stuck": [
+    20
+   ],
+   "early": null,
+   "globalWall": false,
+   "mean": 72.7,
+   "errs": 0
+  },
+  "fleche|laser": {
+   "ship": "fleche",
+   "evo": "laser",
+   "waveT": {
+    "11": 24.6,
+    "12": 25.2,
+    "13": 482.6,
+    "14": 23.5
+   },
+   "bossT": {},
+   "stuck": [],
+   "early": "✓ écart hors de doute (≤ 0,5 × base)",
+   "globalWall": false,
+   "mean": 139,
+   "errs": 0,
+   "drop": 53.7
+  },
+  "fleche|aiguilles": {
+   "ship": "fleche",
+   "evo": "aiguilles",
+   "waveT": {
+    "11": 457.1,
+    "12": 94.6,
+    "13": 63.7,
+    "14": 900
+   },
+   "bossT": {},
+   "stuck": [
+    14
+   ],
+   "early": null,
+   "globalWall": false,
+   "mean": 378.9,
+   "errs": 0,
+   "drop": -26.3
+  },
+  "traqueur|nuage": {
+   "ship": "traqueur",
+   "evo": "nuage",
+   "waveT": {
+    "11": 145.1,
+    "12": 26.4,
+    "13": 164.8,
+    "14": 32.9,
+    "15": 900
+   },
+   "bossT": {
+    "15": 900
+   },
+   "stuck": [
+    15
+   ],
+   "early": null,
+   "globalWall": false,
+   "mean": 92.3,
+   "errs": 0,
+   "drop": -14.9
+  },
+  "traqueur|misis": {
+   "ship": "traqueur",
+   "evo": "misis",
+   "waveT": {
+    "11": 395.5,
+    "12": 115.1,
+    "13": 116.3,
+    "14": 232.7
+   },
+   "bossT": {},
+   "stuck": [],
+   "early": "✗ écart hors de doute (≥ 1,2 × base)",
+   "globalWall": false,
+   "mean": 214.9,
+   "errs": 0,
+   "drop": -167.6
+  },
+  "ricochet|eclairs": {
+   "ship": "ricochet",
+   "evo": "eclairs",
+   "waveT": {
+    "11": 589,
+    "12": 244.5,
+    "13": 82.1,
+    "14": 228.3,
+    "15": 900
+   },
+   "bossT": {
+    "15": 900
+   },
+   "stuck": [
+    15
+   ],
+   "early": null,
+   "globalWall": false,
+   "mean": 286,
+   "errs": 0,
+   "drop": 4.7
+  },
+  "ricochet|glace": {
+   "ship": "ricochet",
+   "evo": "glace",
+   "waveT": {
+    "11": 900
+   },
+   "bossT": {},
+   "stuck": [
+    11
+   ],
+   "early": null,
+   "globalWall": false,
+   "mean": 900,
+   "errs": 0,
+   "drop": -200
+  },
+  "belier|flammes": {
+   "ship": "belier",
+   "evo": "flammes",
+   "waveT": {
+    "11": 25.8,
+    "12": 49.3,
+    "13": 68.3,
+    "14": 23.1
+   },
+   "bossT": {},
+   "stuck": [],
+   "early": "✓ écart hors de doute (≤ 0,5 × base)",
+   "globalWall": false,
+   "mean": 41.6,
+   "errs": 0,
+   "drop": 67.6
+  },
+  "belier|ondeb": {
+   "ship": "belier",
+   "evo": "ondeb",
+   "waveT": {
+    "11": 47,
+    "12": 35,
+    "13": 82.3,
+    "14": 45.6
+   },
+   "bossT": {},
+   "stuck": [],
+   "early": "✓ écart hors de doute (≤ 0,5 × base)",
+   "globalWall": false,
+   "mean": 52.5,
+   "errs": 0,
+   "drop": 59.1
+  },
+  "essaim|dronel": {
+   "ship": "essaim",
+   "evo": "dronel",
+   "waveT": {
+    "11": 151.7,
+    "12": 138.4,
+    "13": 88,
+    "14": 120.8,
+    "15": 900
+   },
+   "bossT": {
+    "15": 900
+   },
+   "stuck": [
+    15
+   ],
+   "early": null,
+   "globalWall": false,
+   "mean": 124.7,
+   "errs": 0,
+   "drop": 23
+  },
+  "essaim|drono": {
+   "ship": "essaim",
+   "evo": "drono",
+   "waveT": {
+    "11": 27.1,
+    "12": 226.1,
+    "13": 124,
+    "14": 147.6,
+    "15": 900
+   },
+   "bossT": {
+    "15": 900
+   },
+   "stuck": [
+    15
+   ],
+   "early": null,
+   "globalWall": false,
+   "mean": 131.2,
+   "errs": 0,
+   "drop": 19
+  },
+  "demolisseur|onded": {
+   "ship": "demolisseur",
+   "evo": "onded",
+   "waveT": {
+    "11": 36.6,
+    "12": 32.5,
+    "13": 189.5,
+    "14": 121.1
+   },
+   "bossT": {},
+   "stuck": [],
+   "early": "✓ écart hors de doute (≤ 0,5 × base)",
+   "globalWall": false,
+   "mean": 94.9,
+   "errs": 0,
+   "drop": 68.4
+  },
+  "demolisseur|cryo": {
+   "ship": "demolisseur",
+   "evo": "cryo",
+   "waveT": {
+    "11": 900
+   },
+   "bossT": {},
+   "stuck": [
+    11
+   ],
+   "early": null,
+   "globalWall": false,
+   "mean": 900,
+   "errs": 0,
+   "drop": -200
+  }
+ }
+}

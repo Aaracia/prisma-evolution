@@ -1,0 +1,113 @@
+{
+ "base": {
+  "avg": 13.41,
+  "n": 57
+ },
+ "rows": [
+  {
+   "id": "geo",
+   "stacks": 2,
+   "dps": 9.06,
+   "raw": -0.162,
+   "power": 0.05
+  },
+  {
+   "id": "deto",
+   "stacks": 2,
+   "dps": 19.89,
+   "raw": 0.242,
+   "power": 0.242
+  },
+  {
+   "id": "echo",
+   "stacks": 2,
+   "dps": 11.29,
+   "raw": -0.079,
+   "power": 0.05
+  },
+  {
+   "id": "orbs",
+   "stacks": 2,
+   "dps": 10.32,
+   "raw": -0.115,
+   "power": 0.05
+  },
+  {
+   "id": "sillage",
+   "stacks": 1,
+   "dps": 10.97,
+   "raw": -0.182,
+   "power": 0.05
+  },
+  {
+   "id": "vampire",
+   "stacks": 2,
+   "dps": 9.33,
+   "raw": -0.152,
+   "power": 0.05
+  },
+  {
+   "id": "frenesie",
+   "stacks": 2,
+   "dps": 9.06,
+   "raw": -0.162,
+   "power": 0.05
+  },
+  {
+   "id": "contrepnts",
+   "stacks": 1,
+   "dps": 10.08,
+   "raw": -0.248,
+   "power": 0.05
+  },
+  {
+   "id": "chanceux",
+   "stacks": 2,
+   "dps": 12.64,
+   "raw": -0.029,
+   "power": 0.05
+  },
+  {
+   "id": "glas",
+   "stacks": 1,
+   "dps": 13.51,
+   "raw": 0.007,
+   "power": 0.05
+  },
+  {
+   "id": "miroir",
+   "stacks": 1,
+   "dps": 13.56,
+   "raw": 0.011,
+   "power": 0.05
+  },
+  {
+   "id": "canon",
+   "stacks": 1,
+   "dps": 18.47,
+   "raw": 0.377,
+   "power": 0.377
+  },
+  {
+   "id": "doublecristal",
+   "stacks": 1,
+   "dps": 11.06,
+   "raw": -0.175,
+   "power": 0.05
+  },
+  {
+   "id": "epine",
+   "stacks": 2,
+   "dps": 8.42,
+   "raw": -0.186,
+   "power": 0.05
+  },
+  {
+   "id": "surcharge",
+   "stacks": 2,
+   "dps": 13.45,
+   "raw": 0.001,
+   "power": 0.05
+  }
+ ]
+}

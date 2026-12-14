@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRISMA EVOLUTION — Statistiques</title>
+<!-- DB1 (v0.49.13) — LA PAGE DES STATISTIQUES : lit /api/stats (server.py →
+     data/stats.db) et DESSINE tout FAIT MAIN (SVG), sans bibliothèque — le jeu
+     marche hors ligne. Style du jeu : Oxanium + la palette néon sombre de
+     style.css (la maquette d1). Textes ≥ 15 px — lisible sur tablette. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@300;500;600;700&family=Saira+Condensed:wght@400;600;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* ——— La page SORT du centrage flex du jeu : colonne, large, lisible. */
+  body.stats { display: block; min-height: 100vh; background: var(--night); color: var(--txt);
+    font-family: var(--f-txt); font-size: 15px; padding: 26px 18px 70px; user-select: text; }
+  .wrap { max-width: 1060px; margin: 0 auto; }
+  h1 { font-family: var(--f-num); font-weight: 700; letter-spacing: .12em; margin: 6px 0 2px; }
+  h2 { font-family: var(--f-num); font-weight: 600; letter-spacing: .1em; margin: 34px 0 10px;
+    font-size: 17px; color: var(--txt); }
+  .sub { color: var(--txt2); margin-bottom: 18px; }
+  a { color: #6ee7ff; }
+  section.ch { display: block; padding: 18px 20px; margin: 14px 0; }
+  section.ch > * { position: relative; z-index: 1; }
+  .grandes { display: flex; gap: 14px; flex-wrap: wrap; }
+  .grande { flex: 1 1 200px; background: var(--surf); padding: 14px 16px; }
+  .grande .cap { color: var(--txt2); font-size: 15px; letter-spacing: .08em; }
+  .grande .num { font-family: var(--f-num); font-size: 34px; font-weight: 700; color: var(--gold); }
+  /* DB1b — L'EN-TÊTE TIENT SUR UNE SEULE LIGNE : 3 COLONNES, jamais empilées
+     (avant : flex-wrap + base 200 px → les 3 chiffres s'empilaient en colonne
+     sur ~450 px) ; bloc compact ≤ 140 px de haut. */
+  #sec-total { flex-wrap: nowrap; gap: 10px; }
+  #sec-total .grande { flex: 1 1 0; min-width: 0; padding: 6px 12px; }
+  #sec-total .grande p { margin: 3px 0; overflow-wrap: anywhere; }
+  table.tb { width: 100%; border-collapse: collapse; font-size: 15px; }
+  table.tb th { text-align: left; color: var(--txt2); font-family: var(--f-num); font-weight: 600;
+    letter-spacing: .05em; padding: 7px 10px; border-bottom: 2px solid var(--line); font-size: 14px; }
+  table.tb td { padding: 7px 10px; border-bottom: 1px solid var(--line); font-family: var(--f-num); }
+  table.tb td.tx { font-family: var(--f-txt); }
+  .vide { color: var(--txt2); font-style: italic; }
+  .legende { display: flex; gap: 18px; color: var(--txt2); font-size: 15px; margin: 4px 0 8px; }
+  .legende i { display: inline-block; width: 14px; height: 14px; margin-right: 6px; vertical-align: -2px; }
+  svg { width: 100%; height: auto; display: block; }
+  svg text { font-family: var(--f-num); fill: var(--txt2); font-size: 13px; }
+  svg text.v { fill: var(--txt); font-weight: 600; }
+  .puces { display: flex; flex-wrap: wrap; gap: 8px; }
+  .puce { background: var(--surf); border: 1px solid var(--line); padding: 4px 10px; font-size: 15px; }
+  .nav { display: flex; gap: 14px; align-items: baseline; flex-wrap: wrap; margin-bottom: 8px; }
+  .nav a.btn { font-family: var(--f-num); letter-spacing: .08em; text-decoration: none;
+    background: var(--surf); border: 1px solid var(--line); color: var(--txt); padding: 8px 14px; }
+  #erreur { color: var(--bad); font-size: 16px; }
+  .hidden { display: none; }
+</style>
+</head>
+<body class="stats">
+<div class="wrap">
+  <div class="nav">
+    <h1>PRISMA EVOLUTION — STATISTIQUES</h1>
+    <a class="btn" href="index.html">← RETOUR AU JEU</a>
+    <a class="btn" href="api/parties.csv">EXPORTER EN CSV ↓</a>
+  </div>
+  <p class="sub">Toutes les parties jouées sur ce serveur (Mac + tablette du réseau local) —
+  rien ne sort du réseau. La base vit dans <b>data/stats.db</b>.</p>
+  <p id="erreur" class="hidden">Serveur absent ou base vide — lance <b>python3 server.py</b>, puis recharge cette page.</p>
+
+  <!-- LIVE1 — LA PARTIE EN COURS : /api/encours, rafraîchi toutes les 10 s.
+       Le bloc ne s'affiche QUE si une partie est en jeu (reçue depuis moins de
+       10 min) ; muette depuis plus de 5 min : « abandonnée » (au calcul, la
+       base n'est jamais réécrite). -->
+  <section class="ch hidden" id="sec-encours">
+    <h2 style="margin-top:0">Partie en cours</h2>
+    <div id="encours"></div>
+  </section>
+
+  <!-- 1 — EN-TÊTE : nombre de parties, vague record, temps de jeu total -->
+  <section class="ch grandes" id="sec-total">
+    <div class="grande"><p class="cap">PARTIES JOUÉES</p><p class="num" id="g-parties">—</p></div>
+    <div class="grande"><p class="cap">VAGUE RECORD</p><p class="num" id="g-record">—</p></div>
+    <div class="grande"><p class="cap">TEMPS DE JEU TOTAL</p><p class="num" id="g-temps">—</p></div>
+  </section>
+
+  <!-- 2 — VAGUE MAX MOYENNE ET RECORD PAR VAISSEAU -->
+  <section class="ch"><h2>Vagues par vaisseau — moyenne et record</h2>
+    <div class="legende"><span><i style="background:#6ee7ff"></i>Vague moyenne</span>
+    <span><i style="background:#f5c542"></i>Record</span></div>
+    <div id="chart-vaisseaux"><p class="vide">Aucune partie pour l'instant.</p></div>
+  </section>
+
+  <!-- 3 — BOSS : durée médiane des combats par type + % tués (repère 50 s) -->
+  <section class="ch"><h2>Combats de boss — durée médiane par type</h2>
+    <div class="legende"><span><i style="background:#b06cff"></i>Durée médiane (s)</span>
+    <span style="color:#f5c542">— — la ligne orange : les 50 s VISÉES</span></div>
+    <div id="chart-boss"><p class="vide">Aucun boss affronté pour l'instant.</p></div>
+  </section>
+
+  <!-- 4 — COURBE : durée médiane de nettoyage PAR VAGUE -->
+  <section class="ch"><h2>Difficulté — durée médiane de nettoyage par vague</h2>
+    <div id="chart-vagues"><p class="vide">Aucune vague nettoyée pour l'instant.</p></div>
+    <p class="sub" style="margin:8px 0 0">Les paliers boss (toutes les 5 vagues) allongent naturellement la courbe — c'est LE repère d'équilibrage.</p>
+  </section>
+
+  <!-- 5 — CARTES LES PLUS PRISES -->
+  <section class="ch"><h2>Cartes les plus prises</h2>
+    <div id="tab-cartes"><p class="vide">Aucune carte prise pour l'instant.</p></div>
+  </section>
+
+  <!-- 6 — SPÉCIALITÉS, ÉVÉNEMENTS, ULTIMES -->
+  <section class="ch"><h2>Spécialités</h2>
+    <div id="tab-speces"><p class="vide">Aucune partie pour l'instant.</p></div>
+  </section>
+  <section class="ch"><h2>Événements de vague — joués / réussis</h2>
+    <div id="tab-events"><p class="vide">Aucun événement pour l'instant.</p></div>
+  </section>
+  <section class="ch"><h2>Ultimes par vaisseau</h2>
+    <div id="tab-ultimes"><p class="vide">Aucun ultime pour l'instant.</p></div>
+  </section>
+
+  <!-- 6 bis — CE QUI TE TUE -->
+  <section class="ch"><h2>Ce qui te tue</h2>
+    <div id="tab-morts"><p class="vide">Aucune vie perdue pour l'instant.</p></div>
+  </section>
+
+  <!-- 6 ter — CARTES : PROPOSÉES VS PRISES -->
+  <section class="ch"><h2>Cartes : proposées vs prises</h2>
+    <div id="tab-choix"><p class="vide">Aucun écran de choix pour l'instant.</p></div>
+  </section>
+
+  <!-- 6 quater — PERFORMANCE -->
+  <section class="ch"><h2>Performance</h2>
+    <div id="tab-perf"><p class="vide">Aucune mesure pour l'instant.</p></div>
+  </section>
+
+  <!-- 7 — LES 20 DERNIÈRES PARTIES -->
+  <section class="ch"><h2>Les 20 dernières parties</h2>
+    <div id="tab-dernieres"><p class="vide">Aucune partie pour l'instant.</p></div>
+  </section>
+</div>
+
+<script>
+'use strict';
+// ——— LES NOMS (les tables du jeu, recopiées ICI pour que la page vive SEULE) ———
+const NOMS_CARTES = {"puissance":"PUISSANCE","cadence":"CADENCE","bouclier":"BOUCLIER","miroir":"MIROIR","gel":"GEL","stase":"STASE","multitir":"MULTI-TIR","echo":"ÉCHO","deto":"DÉTONATEUR","eclair":"ÉCLAIR","soin":"SOIN","tranchee":"TRANCHEE","propulsion":"PROPULSION","aimant":"AIMANT","proximite":"PROXIMITÉ","drops":"BUTIN","recharge":"RECHARGE","survoltage":"SURVOLTAGE","rappel":"RAPPEL","riposte":"RIPOSTE","bourreau":"BOURREAU","salve":"SALVE PARFAITE","feunourri":"FEU NOURRI","epine":"ÉPINE","bastion":"BASTION GELÉ","mur":"MIROIR GELÉ","quadrillage":"QUADRILLAGE","glacee":"CHAÎNE GLACÉE","nuee":"NUÉE","fl-rails":"RAILS HUILÉS","fl-jugement":"JUGEMENT DE FER","fl-volee":"VOLÉE","fl-escadre":"ESCADRILLE ÉLARGIE","fl-sangfroid":"SANG-FROID","fl-diamant":"POINTE DE DIAMANT","tr-cible":"CIBLE TENACE","tr-propag":"PROPAGATION","tr-salve":"SALVE DOUBLE","tr-rayon":"RAYON CONCENTRÉ","tr-marque":"MARQUE PROFONDE","tr-chasseur":"CHASSEUR","ri-riche":"REBOND RICHE","ri-billard":"BILLARD","ri-jumelles":"BILLES JUMELLES","ri-flipper":"FLIPPER","ri-contre":"CONTRE PARFAIT","ri-bord":"BORD AIMANTÉ","be-aura":"AURA ÉLARGIE","be-onde":"ONDE DE CHOC","be-pistons":"PISTONS RAPIDES","be-nova":"NOVA ÉLARGIE","be-traine":"TRAÎNÉE ARDENTE","be-blinde":"COQUE RENVOYEUSE","pe-ruche":"RÉSERVE DE RUCHE","pe-bomb":"DRONES BOMBARDIERS","pe-dense":"NUÉE DENSE","pe-rapide":"ESSAIM RAPIDE","pe-groupe":"FRAPPE GROUPÉE","pe-relais":"DRONES RELAIS","de-grappe":"GRAPPE","de-mega":"MÉGA-OBUS","de-superbombe":"SUPERBOMBE","de-chargeur":"CHARGEUR","de-chaine":"RÉACTION EN CHAÎNE","de-gravite":"OBUS GRAVITIQUES"};
+const NOMS_MODULES = {"triple":"TRIPLE","rapid":"RAPIDE","perce":"PERCE","missile":"MISSILE","prisme":"PRISME","gel":"GEL"};
+const NOMS_VAISSEAUX = {"fleche":"LA FLÈCHE","traqueur":"LE TRAQUEUR","ricochet":"LE RICOCHET","belier":"LE BÉLIER","essaim":"LE PORTE-ESSAIM","demolisseur":"LE DÉMOLISSEUR"};
+
+const nomCarte = (id) => !id ? '—' : id.startsWith('mod:')
+  ? (NOMS_MODULES[id.slice(4)] ?? id) : (NOMS_CARTES[id] ?? id);
+const nomVaisseau = (id) => NOMS_VAISSEAUX[id] ?? (id || '?');
+const fmtN = (n) => n == null ? '—' : Number(n).toLocaleString('fr-FR');
+function fmtDuree(s) {
+  if (s == null) return '—';
+  s = Math.round(s); const h = (s / 3600) | 0, m = ((s % 3600) / 60) | 0;
+  if (h) return `${h} h ${String(m).padStart(2, '0')}`;
+  if (m) return `${m} min`;
+  return `${s} s`; // DB1b : sous 1 min → LES SECONDES (« 14 s », plus « 0 min »)
+}
+const ech = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const el = (id) => document.getElementById(id);
+
+// ——— DESSINS FAITS MAIN (SVG) ——————————————————————————————————————————
+function svgBarres(rows, maxV, opts) {
+  // rows : [{label, val, couleur, txt}] — barres HORIZONTALES, valeur à la fin.
+  const W = 900, LH = opts.lh ?? 30, LBL = opts.lbl ?? 230;
+  const H = rows.length * LH + 8;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img">`;
+  rows.forEach((r, i) => {
+    const y = i * LH + 4;
+    s += `<text x="0" y="${y + 17}">${ech(r.label)}</text>`;
+    const w = maxV > 0 ? Math.max(2, (r.val / maxV) * (W - LBL - 130)) : 2;
+    s += `<rect x="${LBL}" y="${y + 3}" width="${w.toFixed(1)}" height="18" fill="${r.couleur}"/>`;
+    s += `<text class="v" x="${(LBL + w + 10).toFixed(1)}" y="${y + 17}">${ech(r.txt)}</text>`;
+  });
+  return s + '</svg>';
+}
+
+function chartVaisseaux(sv) {
+  const rows = Object.entries(sv.par_vaisseau ?? {});
+  if (!rows.length) return '<p class="vide">Aucune partie pour l\'instant.</p>';
+  const maxV = Math.max(1, ...rows.flatMap(([, v]) => [v.vague_moy || 0, v.vague_record || 0]));
+  const LH = 62, LBL = 230, W = 900;
+  const H = rows.length * LH + 8;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img">`;
+  rows.sort((a, b) => (b[1].vague_record || 0) - (a[1].vague_record || 0));
+  rows.forEach(([id, v], i) => {
+    const y = i * LH + 4;
+    s += `<text class="v" x="0" y="${y + 16}">${ech(nomVaisseau(id))}</text>`;
+    s += `<text x="0" y="${y + 36}">${fmtN(v.parties)} partie${v.parties > 1 ? 's' : ''} · durée moy ${fmtDuree(v.duree_moy_s)}</text>`;
+    const bw = (W - LBL - 140);
+    const wm = Math.max(2, ((v.vague_moy || 0) / maxV) * bw);
+    const wr = Math.max(2, ((v.vague_record || 0) / maxV) * bw);
+    s += `<rect x="${LBL}" y="${y + 2}" width="${wm.toFixed(1)}" height="15" fill="#6ee7ff"/>`;
+    s += `<text class="v" x="${(LBL + wm + 8).toFixed(1)}" y="${y + 15}">${(v.vague_moy ?? 0).toFixed(1)}</text>`;
+    s += `<rect x="${LBL}" y="${y + 21}" width="${wr.toFixed(1)}" height="15" fill="#f5c542"/>`;
+    s += `<text class="v" x="${(LBL + wr + 8).toFixed(1)}" y="${y + 34}">${fmtN(v.vague_record)}</text>`;
+  });
+  return s + '</svg>';
+}
+
+function chartBoss(sv) {
+  const rows = Object.entries(sv.boss ?? {});
+  if (!rows.length) return '<p class="vide">Aucun boss affronté pour l\'instant.</p>';
+  const CIBLE = 50;                       // la durée VISÉE d'un combat (repère)
+  const maxV = Math.max(CIBLE * 1.4, ...rows.map(([, v]) => v.duree_mediane_s || 0));
+  const W = 900, LBL = 230, LH = 40;
+  const H = rows.length * LH + 26;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img">`;
+  const xg = LBL + (CIBLE / maxV) * (W - LBL - 140);
+  rows.sort((a, b) => (b[1].n || 0) - (a[1].n || 0));
+  rows.forEach(([k, v], i) => {
+    const y = i * LH + 4;
+    s += `<text x="0" y="${y + 17}">${ech(String(k).toUpperCase())}</text>`;
+    const w = v.duree_mediane_s != null ? Math.max(2, (v.duree_mediane_s / maxV) * (W - LBL - 140)) : 2;
+    s += `<rect x="${LBL}" y="${y + 3}" width="${w.toFixed(1)}" height="18" fill="#b06cff"/>`;
+    s += `<text class="v" x="${(LBL + w + 10).toFixed(1)}" y="${y + 17}">${v.duree_mediane_s != null ? v.duree_mediane_s + ' s' : '—'} · ${fmtN(v.n)} combat${v.n > 1 ? 's' : ''} · ${v.pct_tues ?? '—'} % tués</text>`;
+  });
+  s += `<line x1="${xg.toFixed(1)}" y1="0" x2="${xg.toFixed(1)}" y2="${H - 18}" stroke="#f5c542" stroke-width="2" stroke-dasharray="7 5"/>`;
+  s += `<text x="${(xg + 6).toFixed(1)}" y="${H - 4}" fill="#f5c542">50 s visées</text>`;
+  return s + '</svg>';
+}
+
+function chartVagues(sv) {
+  const pts = Object.entries(sv.vagues ?? {})
+    .map(([v, d]) => [Number(v), d]).filter((p) => Number.isFinite(p[0]) && p[1] != null)
+    .sort((a, b) => a[0] - b[0]);
+  if (pts.length < 2) return '<p class="vide">Il faut au moins deux vagues nettoyées pour la courbe.</p>';
+  const W = 900, H = 280, PL = 46, PB = 30, PT = 14;
+  const maxX = Math.max(...pts.map((p) => p[0]));
+  const maxY = Math.max(1, ...pts.map((p) => p[1])) * 1.08;
+  const X = (x) => PL + ((x - 1) / Math.max(1, maxX - 1)) * (W - PL - 14);
+  const Y = (y) => H - PB - (y / maxY) * (H - PB - PT);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img">`;
+  for (let g = 1; g <= 4; g++) {          // grilles + étiquettes d'axe y (secondes)
+    const gy = Y((maxY / 1.08) * g / 4);
+    s += `<line x1="${PL}" y1="${gy.toFixed(1)}" x2="${W - 14}" y2="${gy.toFixed(1)}" stroke="#3c3470" stroke-width="1"/>`;
+    s += `<text x="2" y="${(gy + 4).toFixed(1)}">${Math.round((maxY / 1.08) * g / 4)} s</text>`;
+  }
+  for (let x = 1; x <= maxX; x++) {       // les paliers boss se LISENT dans la courbe
+    if (x % 5 === 0) s += `<line x1="${X(x).toFixed(1)}" y1="${PT}" x2="${X(x).toFixed(1)}" y2="${H - PB}" stroke="#3c3470" stroke-width="1" opacity=".5"/>`;
+    if (x === 1 || x % Math.ceil(maxX / 12) === 0 || x === maxX)
+      s += `<text x="${X(x).toFixed(1)}" y="${H - 8}" text-anchor="middle">${x}</text>`;
+  }
+  const d = pts.map((p, i) => `${i ? 'L' : 'M'}${X(p[0]).toFixed(1)} ${Y(p[1]).toFixed(1)}`).join(' ');
+  s += `<path d="${d}" fill="none" stroke="#6ee7ff" stroke-width="2.5"/>`;
+  for (const p of pts) s += `<circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="3.4" fill="#6ee7ff"/>`;
+  s += `<text x="${PL}" y="${PT - 2}">vague → (durée médiane de nettoyage)</text>`;
+  return s + '</svg>';
+}
+
+// ——— TABLEAUX —————————————————————————————————————————
+function table(tetes, lignes) {
+  if (!lignes.length) return '<p class="vide">Rien à afficher.</p>';
+  return `<table class="tb"><thead><tr>${tetes.map((t) => `<th>${t}</th>`).join('')}</tr></thead><tbody>` +
+    lignes.map((l) => `<tr>${l.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('') +
+    '</tbody></table>';
+}
+
+function render(sv) {
+  const T = sv.total ?? {};
+  el('g-parties').textContent = fmtN(T.parties);
+  el('g-record').textContent = fmtN(T.vague_record);
+  el('g-temps').textContent = fmtDuree(T.duree_totale_s);
+  if (!T.parties) el('erreur').classList.remove('hidden');
+
+  // 2 — vaisseaux
+  el('chart-vaisseaux').innerHTML = chartVaisseaux(sv);
+
+  // 3 — boss
+  el('chart-boss').innerHTML = chartBoss(sv);
+
+  // 4 — courbe des vagues
+  el('chart-vagues').innerHTML = chartVagues(sv);
+
+  // 5 — cartes les plus prises
+  const cp = sv.cartes_prises ?? [];
+  el('tab-cartes').innerHTML = table(
+    ['Carte', 'Prises', 'Vague moyenne atteinte'],
+    cp.slice(0, 25).map((c) => [ech(nomCarte(c.id)), fmtN(c.n), (c.vague_moy ?? 0).toFixed(1)]));
+
+  // 6 — spécialités
+  el('tab-speces').innerHTML = table(
+    ['Spécialité', 'Parties', 'Vague moyenne', 'Durée moyenne'],
+    Object.entries(sv.par_specialite ?? {}).sort((a, b) => b[1].parties - a[1].parties)
+      .map(([k, v]) => [ech(k || '?'), fmtN(v.parties), (v.vague_moy ?? 0).toFixed(1), fmtDuree(v.duree_moy_s)]));
+
+  // 6 — événements
+  el('tab-events').innerHTML = table(
+    ['Événement', 'Joués', 'Réussis'],
+    Object.entries(sv.evenements ?? {}).sort((a, b) => b[1].joues - a[1].joues)
+      .map(([k, v]) => [ech(k), fmtN(v.joues), fmtN(v.reussis)]));
+
+  // 6 — ultimes
+  el('tab-ultimes').innerHTML = table(
+    ['Vaisseau', 'Ultimes déclenchés', 'Dégâts moyens'],
+    Object.entries(sv.ultimes ?? {}).sort((a, b) => b[1].n - a[1].n)
+      .map(([k, v]) => [ech(nomVaisseau(k)), fmtN(v.n), fmtN(Math.round(v.degats_moyens))]));
+
+  // 6 bis — ce qui te tue
+  const M = sv.morts ?? {};
+  el('tab-morts').innerHTML = (M.total ? `<p style="margin:0 0 10px">${fmtN(M.total)} vies perdues — ` +
+    Object.entries(M.par_cause ?? {}).map(([c, n]) => `${ech(c)} : <b>${fmtN(n)}</b>`).join(' · ') + `</p>` : '') +
+    table(['Ce qui tue', 'Vies'], Object.entries(M.par_source ?? {}).sort((a, b) => b[1] - a[1]).slice(0, 12)
+      .map(([k, n]) => [ech(String(k)), fmtN(n)])) +
+    (Object.keys(M.par_vague ?? {}).length ? `<h2 style="margin-top:18px">…et à quelles vagues</h2>` +
+      table(['Vague', 'Vies perdues'], Object.entries(M.par_vague).sort((a, b) => Number(a[0]) - Number(b[0]))
+        .map(([k, n]) => [ech(k), fmtN(n)])) : '');
+
+  // 6 ter — proposées vs prises
+  const CH = sv.choix ?? {};
+  const moyennes = Object.fromEntries((sv.cartes_prises ?? []).map((c) => [c.id, c.vague_moy]));
+  el('tab-choix').innerHTML =
+    `<p style="margin:0 0 10px">${fmtN(CH.ecrans)} écrans de choix — ` +
+    `<b>${fmtN(CH.relances)}</b> relances · <b>${fmtN(CH.bannis)}</b> bannissements</p>` +
+    table(['Carte', 'Proposées', 'Prises', 'Taux de prise', 'Vague moyenne atteinte'],
+      (CH.par_carte ?? []).slice(0, 25).map((c) => [
+        ech(nomCarte(c.id)), fmtN(c.proposees), fmtN(c.prises),
+        `${Math.round((c.taux_prise ?? 0) * 100)} %`,
+        moyennes[c.id] != null ? Number(moyennes[c.id]).toFixed(1) : '—'])) +
+    ((CH.jamais_prises ?? []).length ? `<h2 style="margin-top:18px">Jamais prises (proposées au moins une fois)</h2><div class="puces">` +
+      CH.jamais_prises.map((id) => `<span class="puce">${ech(nomCarte(id))}</span>`).join('') + `</div>` : '');
+
+  // 6 quater — performance
+  el('tab-perf').innerHTML = table(
+    ['Appareil', 'FPS moyen', 'FPS min'],
+    Object.entries(sv.perf ?? {}).sort((a, b) => (b[1].fps_moyen ?? 0) - (a[1].fps_moyen ?? 0))
+      .map(([k, v]) => [ech(k), v.fps_moyen != null ? v.fps_moyen.toFixed(1) : '—',
+        v.fps_min != null ? Number(v.fps_min).toFixed(1) : '—']));
+
+  // 7 — les 20 dernières parties
+  el('tab-dernieres').innerHTML = table(
+    ['#', 'Reçue', 'Vaisseau', 'Spécialité', 'Niv.', 'Vague max', 'Durée', 'Score', 'Cause'],
+    (sv.dernieres ?? []).map((p) => [fmtN(p.id), ech(String(p.recu ?? '').replace('T', ' ').slice(5, 16)),
+      ech(nomVaisseau(p.vaisseau)), ech(p.specialite || '—'), fmtN(p.niveau_vaisseau),
+      fmtN(p.vague_max), fmtDuree(p.duree_s), fmtN(p.score), ech(String(p.cause ?? '?').toUpperCase())]));
+}
+
+fetch('api/stats').then((r) => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+  .then(render)
+  .catch(() => { el('erreur').classList.remove('hidden'); });
+
+// ——— LIVE1 : LE BLOC « PARTIE EN COURS » — /api/encours, RAFRAÎCHI 10 s ———
+function renderEncours(j) {
+  const ps = (j && j.encours) || [];
+  if (!ps.length) { el('sec-encours').classList.add('hidden'); return; }
+  const p = ps[0];                       // la plus fraîche (triée côté serveur)
+  const quand = p.fantome ? 'abandonnée' : `mis à jour il y a ${p.age_s} s`;
+  el('encours').innerHTML =
+    `<p style="margin:0">Vague <b>${fmtN(p.vague_max)}</b> · score <b>${fmtN(p.score)}</b>` +
+    ` · vaisseau <b>${ech(nomVaisseau(p.vaisseau))}</b> · durée ${fmtDuree(p.duree_s)}` +
+    ` · cycle ${p.cycle_max ?? 1} · <span class="vide">${ech(quand)}</span>` +
+    (p.boss ? ` · dernier boss : <b>${ech(String(p.boss.kind ?? '?').toUpperCase())}</b>` +
+      ` (vague ${fmtN(p.boss.vague)}${p.boss.mort ? ', tué' : ''})` : '') + `</p>`;
+  el('sec-encours').classList.remove('hidden');
+}
+function tickEncours() {
+  fetch('api/encours').then((r) => (r.ok ? r.json() : null))
+    .then(renderEncours).catch(() => { /* serveur absent : le bloc se tait */ });
+}
+tickEncours();
+setInterval(tickEncours, 10000);         // LIVE1 : le bloc vit EN DIRECT
+</script>
+</body>
+</html>

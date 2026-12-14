@@ -1,0 +1,17 @@
+{
+  "name": "prisma-evolution",
+  "private": true,
+  "type": "module",
+  "description": "Shooter arcade néon-géométrique (Canvas vanilla JS, sans moteur).",
+  "scripts": {
+    "start": "python3 server.py"
+  },
+  "version": "0.55.23",
+  "main": "index.js",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "puppeteer-core": "^26.0.0"
+  }
+}

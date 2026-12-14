@@ -1,0 +1,2212 @@
+{
+  "cell": 512,
+  "scale_px_per_unit": 60.95,
+  "camera": {
+    "ortho_scale": 8.399999618530273,
+    "loc": [
+      0.0,
+      -7.599999904632568,
+      4.0
+    ],
+    "rot_deg": [
+      62.0,
+      0.0,
+      0.0
+    ]
+  },
+  "states": {
+    "repos": {
+      "frames": 12,
+      "loop": true,
+      "bodyCenter": [
+        256.0,
+        253.8
+      ],
+      "heart": [
+        256.0,
+        268.1
+      ],
+      "mouth0": [
+        256.0,
+        115.9
+      ],
+      "mouth1": [
+        94.6,
+        157.6
+      ],
+      "mouth2": [
+        417.4,
+        157.6
+      ],
+      "headR": 30.5,
+      "sheet": "hydre-repos.png",
+      "frame_files": [
+        "repos_00.png",
+        "repos_01.png",
+        "repos_02.png",
+        "repos_03.png",
+        "repos_04.png",
+        "repos_05.png",
+        "repos_06.png",
+        "repos_07.png",
+        "repos_08.png",
+        "repos_09.png",
+        "repos_10.png",
+        "repos_11.png"
+      ],
+      "sockets": {
+        "C": [
+          256.0,
+          205.5
+        ],
+        "L": [
+          201.1,
+          232.4
+        ],
+        "R": [
+          310.9,
+          232.4
+        ]
+      }
+    },
+    "cabrage": {
+      "frames": 12,
+      "loop": false,
+      "bodyCenter": [
+        256.0,
+        253.8
+      ],
+      "heart": [
+        256.0,
+        268.1
+      ],
+      "headR": 30.5,
+      "sheet": "hydre-cabrage.png",
+      "frame_files": [
+        "cabrage_00.png",
+        "cabrage_01.png",
+        "cabrage_02.png",
+        "cabrage_03.png",
+        "cabrage_04.png",
+        "cabrage_05.png",
+        "cabrage_06.png",
+        "cabrage_07.png",
+        "cabrage_08.png",
+        "cabrage_09.png",
+        "cabrage_10.png",
+        "cabrage_11.png"
+      ],
+      "mouth_per_frame": [
+        {
+          "mouth0": [
+            256.0,
+            202.5
+          ],
+          "mouth1": [
+            162.5,
+            210.4
+          ],
+          "mouth2": [
+            349.6,
+            210.5
+          ]
+        },
+        {
+          "mouth0": [
+            253.8,
+            206.6
+          ],
+          "mouth1": [
+            167.1,
+            207.9
+          ],
+          "mouth2": [
+            345.8,
+            211.5
+          ]
+        },
+        {
+          "mouth0": [
+            251.2,
+            207.4
+          ],
+          "mouth1": [
+            168.4,
+            201.1
+          ],
+          "mouth2": [
+            345.7,
+            208.2
+          ]
+        },
+        {
+          "mouth0": [
+            248.1,
+            201.0
+          ],
+          "mouth1": [
+            163.4,
+            188.6
+          ],
+          "mouth2": [
+            352.1,
+            198.7
+          ]
+        },
+        {
+          "mouth0": [
+            245.7,
+            182.7
+          ],
+          "mouth1": [
+            150.0,
+            170.4
+          ],
+          "mouth2": [
+            366.8,
+            181.6
+          ]
+        },
+        {
+          "mouth0": [
+            247.3,
+            150.9
+          ],
+          "mouth1": [
+            128.2,
+            151.0
+          ],
+          "mouth2": [
+            388.0,
+            158.9
+          ]
+        },
+        {
+          "mouth0": [
+            256.0,
+            112.3
+          ],
+          "mouth1": [
+            102.1,
+            138.6
+          ],
+          "mouth2": [
+            409.8,
+            138.4
+          ]
+        },
+        {
+          "mouth0": [
+            269.4,
+            80.8
+          ],
+          "mouth1": [
+            79.2,
+            139.7
+          ],
+          "mouth2": [
+            426.2,
+            129.2
+          ]
+        },
+        {
+          "mouth0": [
+            279.9,
+            65.0
+          ],
+          "mouth1": [
+            65.4,
+            152.3
+          ],
+          "mouth2": [
+            435.7,
+            133.7
+          ]
+        },
+        {
+          "mouth0": [
+            282.5,
+            61.6
+          ],
+          "mouth1": [
+            60.7,
+            168.1
+          ],
+          "mouth2": [
+            440.6,
+            146.7
+          ]
+        },
+        {
+          "mouth0": [
+            277.8,
+            62.5
+          ],
+          "mouth1": [
+            61.0,
+            179.7
+          ],
+          "mouth2": [
+            443.7,
+            161.4
+          ]
+        },
+        {
+          "mouth0": [
+            268.4,
+            62.3
+          ],
+          "mouth1": [
+            61.7,
+            183.8
+          ],
+          "mouth2": [
+            446.9,
+            173.2
+          ]
+        }
+      ]
+    },
+    "coeur": {
+      "frames": 12,
+      "loop": true,
+      "bodyCenter": [
+        256.0,
+        253.8
+      ],
+      "heart": [
+        256.0,
+        268.1
+      ],
+      "mouth0": [
+        256.0,
+        115.9
+      ],
+      "mouth1": [
+        94.6,
+        157.6
+      ],
+      "mouth2": [
+        417.4,
+        157.6
+      ],
+      "headR": 30.5,
+      "sheet": "hydre-coeur.png",
+      "frame_files": [
+        "coeur_00.png",
+        "coeur_01.png",
+        "coeur_02.png",
+        "coeur_03.png",
+        "coeur_04.png",
+        "coeur_05.png",
+        "coeur_06.png",
+        "coeur_07.png",
+        "coeur_08.png",
+        "coeur_09.png",
+        "coeur_10.png",
+        "coeur_11.png"
+      ]
+    },
+    "crachat": {
+      "frames": 8,
+      "loop": false,
+      "bodyCenter": [
+        256.0,
+        253.8
+      ],
+      "heart": [
+        256.0,
+        268.1
+      ],
+      "headR": 30.5,
+      "sheet": "hydre-crachat.png",
+      "frame_files": [
+        "crachat_00.png",
+        "crachat_01.png",
+        "crachat_02.png",
+        "crachat_03.png",
+        "crachat_04.png",
+        "crachat_05.png",
+        "crachat_06.png",
+        "crachat_07.png"
+      ],
+      "mouth_per_frame": [
+        {
+          "mouth0": [
+            256.0,
+            208.2
+          ],
+          "mouth1": [
+            168.7,
+            220.0
+          ],
+          "mouth2": [
+            343.3,
+            220.1
+          ]
+        },
+        {
+          "mouth0": [
+            253.7,
+            202.4
+          ],
+          "mouth1": [
+            174.8,
+            222.5
+          ],
+          "mouth2": [
+            338.0,
+            228.9
+          ]
+        },
+        {
+          "mouth0": [
+            253.1,
+            193.1
+          ],
+          "mouth1": [
+            174.7,
+            219.3
+          ],
+          "mouth2": [
+            338.5,
+            226.8
+          ]
+        },
+        {
+          "mouth0": [
+            253.7,
+            189.5
+          ],
+          "mouth1": [
+            174.7,
+            216.6
+          ],
+          "mouth2": [
+            338.3,
+            221.5
+          ]
+        },
+        {
+          "mouth0": [
+            256.0,
+            189.5
+          ],
+          "mouth1": [
+            174.6,
+            217.3
+          ],
+          "mouth2": [
+            337.4,
+            217.2
+          ]
+        },
+        {
+          "mouth0": [
+            258.0,
+            193.0
+          ],
+          "mouth1": [
+            174.3,
+            221.2
+          ],
+          "mouth2": [
+            336.5,
+            215.8
+          ]
+        },
+        {
+          "mouth0": [
+            259.3,
+            202.5
+          ],
+          "mouth1": [
+            174.5,
+            224.8
+          ],
+          "mouth2": [
+            335.8,
+            215.8
+          ]
+        },
+        {
+          "mouth0": [
+            260.9,
+            208.4
+          ],
+          "mouth1": [
+            168.5,
+            221.3
+          ],
+          "mouth2": [
+            341.8,
+            212.6
+          ]
+        }
+      ]
+    },
+    "souffle_arm": {
+      "frames": 13,
+      "loop": false,
+      "bodyCenter": [
+        256.0,
+        253.8
+      ],
+      "heart": [
+        256.0,
+        268.1
+      ],
+      "headR": 30.5,
+      "sheet": "hydre-souffle_arm.png",
+      "frame_files": [
+        "souffle_arm_00.png",
+        "souffle_arm_01.png",
+        "souffle_arm_02.png",
+        "souffle_arm_03.png",
+        "souffle_arm_04.png",
+        "souffle_arm_05.png",
+        "souffle_arm_06.png",
+        "souffle_arm_07.png",
+        "souffle_arm_08.png",
+        "souffle_arm_09.png",
+        "souffle_arm_10.png",
+        "souffle_arm_11.png",
+        "souffle_arm_12.png"
+      ],
+      "mouth_per_frame": [
+        {
+          "mouth0": [
+            256.0,
+            115.9
+          ],
+          "mouth1": [
+            168.7,
+            220.0
+          ],
+          "mouth2": [
+            343.3,
+            220.1
+          ]
+        },
+        {
+          "mouth0": [
+            256.0,
+            112.8
+          ],
+          "mouth1": [
+            169.6,
+            215.9
+          ],
+          "mouth2": [
+            343.4,
+            221.8
+          ]
+        },
+        {
+          "mouth0": [
+            256.0,
+            103.7
+          ],
+          "mouth1": [
+            171.5,
+            210.5
+          ],
+          "mouth2": [
+            342.7,
+            220.7
+          ]
+        },
+        {
+          "mouth0": [
+            256.0,
+            90.4
+          ],
+          "mouth1": [
+            174.0,
+            205.1
+          ],
+          "mouth2": [
+            341.2,
+            217.3
+          ]
+        },
+        {
+          "mouth0": [
+            256.0,
+            76.0
+          ],
+          "mouth1": [
+            176.6,
+            201.1
+          ],
+          "mouth2": [
+            338.9,
+            212.3
+          ]
+        },
+        {
+          "mouth0": [
+            256.0,
+            64.9
+          ],
+          "mouth1": [
+            178.7,
+            199.4
+          ],
+          "mouth2": [
+            336.1,
+            207.2
+          ]
+        },
+        {
+          "mouth0": [
+            256.0,
+            61.3
+          ],
+          "mouth1": [
+            179.8,
+            200.5
+          ],
+          "mouth2": [
+            333.2,
+            203.2
+          ]
+        },
+        {
+          "mouth0": [
+            256.0,
+            66.6
+          ],
+          "mouth1": [
+            179.9,
+            204.1
+          ],
+          "mouth2": [
+            331.0,
+            201.3
+          ]
+        },
+        {
+          "mouth0": [
+            256.0,
+            78.6
+          ],
+          "mouth1": [
+            179.5,
+            209.5
+          ],
+          "mouth2": [
+            329.8,
+            201.9
+          ]
+        },
+        {
+          "mouth0": [
+            256.0,
+            92.9
+          ],
+          "mouth1": [
+            178.9,
+            215.5
+          ],
+          "mouth2": [
+            329.8,
+            204.9
+          ]
+        },
+        {
+          "mouth0": [
+            256.0,
+            105.5
+          ],
+          "mouth1": [
+            178.4,
+            221.0
+          ],
+          "mouth2": [
+            330.6,
+            209.7
+          ]
+        },
+        {
+          "mouth0": [
+            256.0,
+            113.6
+          ],
+          "mouth1": [
+            178.3,
+            224.6
+          ],
+          "mouth2": [
+            331.7,
+            215.3
+          ]
+        },
+        {
+          "mouth0": [
+            256.0,
+            116.4
+          ],
+          "mouth1": [
+            178.3,
+            225.7
+          ],
+          "mouth2": [
+            332.8,
+            220.6
+          ]
+        }
+      ]
+    },
+    "souffle_loop": {
+      "frames": 12,
+      "loop": true,
+      "bodyCenter": [
+        256.0,
+        253.8
+      ],
+      "heart": [
+        256.0,
+        268.1
+      ],
+      "headR": 30.5,
+      "sheet": "hydre-souffle_loop.png",
+      "frame_files": [
+        "souffle_loop_00.png",
+        "souffle_loop_01.png",
+        "souffle_loop_02.png",
+        "souffle_loop_03.png",
+        "souffle_loop_04.png",
+        "souffle_loop_05.png",
+        "souffle_loop_06.png",
+        "souffle_loop_07.png",
+        "souffle_loop_08.png",
+        "souffle_loop_09.png",
+        "souffle_loop_10.png",
+        "souffle_loop_11.png"
+      ],
+      "mouth_per_frame": [
+        {
+          "mouth0": [
+            256.0,
+            191.1
+          ],
+          "mouth1": [
+            168.7,
+            220.0
+          ],
+          "mouth2": [
+            343.3,
+            220.1
+          ]
+        },
+        {
+          "mouth0": [
+            253.5,
+            196.9
+          ],
+          "mouth1": [
+            169.6,
+            215.4
+          ],
+          "mouth2": [
+            343.6,
+            221.7
+          ]
+        },
+        {
+          "mouth0": [
+            258.8,
+            191.2
+          ],
+          "mouth1": [
+            171.1,
+            209.1
+          ],
+          "mouth2": [
+            343.3,
+            220.0
+          ]
+        },
+        {
+          "mouth0": [
+            256.0,
+            184.9
+          ],
+          "mouth1": [
+            173.0,
+            202.9
+          ],
+          "mouth2": [
+            342.4,
+            215.3
+          ]
+        },
+        {
+          "mouth0": [
+            253.2,
+            191.2
+          ],
+          "mouth1": [
+            174.6,
+            198.5
+          ],
+          "mouth2": [
+            340.9,
+            209.0
+          ]
+        },
+        {
+          "mouth0": [
+            258.5,
+            196.9
+          ],
+          "mouth1": [
+            175.2,
+            196.9
+          ],
+          "mouth2": [
+            339.0,
+            202.8
+          ]
+        },
+        {
+          "mouth0": [
+            256.0,
+            191.1
+          ],
+          "mouth1": [
+            174.6,
+            198.5
+          ],
+          "mouth2": [
+            337.4,
+            198.4
+          ]
+        },
+        {
+          "mouth0": [
+            253.0,
+            184.9
+          ],
+          "mouth1": [
+            172.9,
+            203.0
+          ],
+          "mouth2": [
+            336.8,
+            196.9
+          ]
+        },
+        {
+          "mouth0": [
+            258.8,
+            191.2
+          ],
+          "mouth1": [
+            171.0,
+            209.2
+          ],
+          "mouth2": [
+            337.5,
+            198.6
+          ]
+        },
+        {
+          "mouth0": [
+            256.0,
+            196.8
+          ],
+          "mouth1": [
+            169.5,
+            215.5
+          ],
+          "mouth2": [
+            339.1,
+            203.1
+          ]
+        },
+        {
+          "mouth0": [
+            253.2,
+            191.2
+          ],
+          "mouth1": [
+            168.7,
+            220.1
+          ],
+          "mouth2": [
+            341.0,
+            209.3
+          ]
+        },
+        {
+          "mouth0": [
+            259.0,
+            184.9
+          ],
+          "mouth1": [
+            168.4,
+            221.7
+          ],
+          "mouth2": [
+            342.5,
+            215.6
+          ]
+        }
+      ]
+    },
+    "gaz": {
+      "frames": 12,
+      "loop": false,
+      "bodyCenter": [
+        256.0,
+        253.8
+      ],
+      "heart": [
+        256.0,
+        268.1
+      ],
+      "headR": 30.5,
+      "sheet": "hydre-gaz.png",
+      "frame_files": [
+        "gaz_00.png",
+        "gaz_01.png",
+        "gaz_02.png",
+        "gaz_03.png",
+        "gaz_04.png",
+        "gaz_05.png",
+        "gaz_06.png",
+        "gaz_07.png",
+        "gaz_08.png",
+        "gaz_09.png",
+        "gaz_10.png",
+        "gaz_11.png"
+      ],
+      "mouth_per_frame": [
+        {
+          "mouth0": [
+            256.0,
+            208.2
+          ],
+          "mouth1": [
+            169.2,
+            217.3
+          ],
+          "mouth2": [
+            342.8,
+            217.4
+          ]
+        },
+        {
+          "mouth0": [
+            253.4,
+            208.3
+          ],
+          "mouth1": [
+            172.1,
+            209.7
+          ],
+          "mouth2": [
+            341.1,
+            214.5
+          ]
+        },
+        {
+          "mouth0": [
+            251.5,
+            208.3
+          ],
+          "mouth1": [
+            176.0,
+            201.4
+          ],
+          "mouth2": [
+            338.7,
+            209.4
+          ]
+        },
+        {
+          "mouth0": [
+            250.8,
+            208.4
+          ],
+          "mouth1": [
+            180.1,
+            194.0
+          ],
+          "mouth2": [
+            335.6,
+            202.8
+          ]
+        },
+        {
+          "mouth0": [
+            251.5,
+            208.3
+          ],
+          "mouth1": [
+            183.5,
+            189.0
+          ],
+          "mouth2": [
+            332.1,
+            196.2
+          ]
+        },
+        {
+          "mouth0": [
+            253.4,
+            208.3
+          ],
+          "mouth1": [
+            185.1,
+            187.0
+          ],
+          "mouth2": [
+            329.1,
+            190.9
+          ]
+        },
+        {
+          "mouth0": [
+            256.0,
+            208.2
+          ],
+          "mouth1": [
+            184.5,
+            188.1
+          ],
+          "mouth2": [
+            327.5,
+            188.0
+          ]
+        },
+        {
+          "mouth0": [
+            258.6,
+            208.3
+          ],
+          "mouth1": [
+            181.9,
+            192.1
+          ],
+          "mouth2": [
+            327.9,
+            187.9
+          ]
+        },
+        {
+          "mouth0": [
+            260.5,
+            208.3
+          ],
+          "mouth1": [
+            178.1,
+            198.5
+          ],
+          "mouth2": [
+            330.4,
+            191.0
+          ]
+        },
+        {
+          "mouth0": [
+            261.2,
+            208.4
+          ],
+          "mouth1": [
+            174.3,
+            206.1
+          ],
+          "mouth2": [
+            334.3,
+            197.0
+          ]
+        },
+        {
+          "mouth0": [
+            260.5,
+            208.3
+          ],
+          "mouth1": [
+            171.2,
+            213.3
+          ],
+          "mouth2": [
+            338.5,
+            205.2
+          ]
+        },
+        {
+          "mouth0": [
+            258.6,
+            208.3
+          ],
+          "mouth1": [
+            168.9,
+            218.6
+          ],
+          "mouth2": [
+            342.1,
+            214.0
+          ]
+        }
+      ]
+    },
+    "mort": {
+      "frames": 24,
+      "loop": false,
+      "bodyCenter": [
+        256.0,
+        253.8
+      ],
+      "heart": [
+        256.0,
+        268.1
+      ],
+      "headR": 30.5,
+      "sheet": "hydre-mort.png",
+      "frame_files": [
+        "mort_00.png",
+        "mort_01.png",
+        "mort_02.png",
+        "mort_03.png",
+        "mort_04.png",
+        "mort_05.png",
+        "mort_06.png",
+        "mort_07.png",
+        "mort_08.png",
+        "mort_09.png",
+        "mort_10.png",
+        "mort_11.png",
+        "mort_12.png",
+        "mort_13.png",
+        "mort_14.png",
+        "mort_15.png",
+        "mort_16.png",
+        "mort_17.png",
+        "mort_18.png",
+        "mort_19.png",
+        "mort_20.png",
+        "mort_21.png",
+        "mort_22.png",
+        "mort_23.png"
+      ],
+      "mouth_per_frame": [
+        {
+          "mouth0": [
+            256.0,
+            208.2
+          ],
+          "mouth1": [
+            168.3,
+            222.7
+          ],
+          "mouth2": [
+            343.7,
+            222.8
+          ]
+        },
+        {
+          "mouth0": [
+            252.5,
+            221.1
+          ],
+          "mouth1": [
+            189.3,
+            224.5
+          ],
+          "mouth2": [
+            324.2,
+            232.5
+          ]
+        },
+        {
+          "mouth0": [
+            251.8,
+            222.7
+          ],
+          "mouth1": [
+            195.9,
+            220.0
+          ],
+          "mouth2": [
+            319.0,
+            230.9
+          ]
+        },
+        {
+          "mouth0": [
+            251.6,
+            215.9
+          ],
+          "mouth1": [
+            188.0,
+            208.7
+          ],
+          "mouth2": [
+            327.3,
+            218.9
+          ]
+        },
+        {
+          "mouth0": [
+            253.8,
+            203.8
+          ],
+          "mouth1": [
+            172.1,
+            199.0
+          ],
+          "mouth2": [
+            341.4,
+            203.2
+          ]
+        },
+        {
+          "mouth0": [
+            258.2,
+            197.2
+          ],
+          "mouth1": [
+            162.8,
+            202.3
+          ],
+          "mouth2": [
+            347.7,
+            197.7
+          ]
+        },
+        {
+          "mouth0": [
+            259.6,
+            200.6
+          ],
+          "mouth1": [
+            169.3,
+            217.1
+          ],
+          "mouth2": [
+            340.5,
+            207.9
+          ]
+        },
+        {
+          "mouth0": [
+            258.1,
+            203.9
+          ],
+          "mouth1": [
+            182.3,
+            230.8
+          ],
+          "mouth2": [
+            328.6,
+            223.8
+          ]
+        },
+        {
+          "mouth0": [
+            257.0,
+            204.1
+          ],
+          "mouth1": [
+            190.0,
+            236.6
+          ],
+          "mouth2": [
+            321.5,
+            233.6
+          ]
+        },
+        {
+          "mouth0": [
+            256.0,
+            203.1
+          ],
+          "mouth1": [
+            191.1,
+            236.2
+          ],
+          "mouth2": [
+            320.9,
+            236.3
+          ]
+        },
+        {
+          "mouth0": [
+            254.9,
+            199.9
+          ],
+          "mouth1": [
+            187.6,
+            232.3
+          ],
+          "mouth2": [
+            324.7,
+            234.7
+          ]
+        },
+        {
+          "mouth0": [
+            254.2,
+            196.5
+          ],
+          "mouth1": [
+            183.4,
+            228.0
+          ],
+          "mouth2": [
+            329.1,
+            231.3
+          ]
+        },
+        {
+          "mouth0": [
+            254.5,
+            197.5
+          ],
+          "mouth1": [
+            183.2,
+            226.6
+          ],
+          "mouth2": [
+            329.2,
+            229.0
+          ]
+        },
+        {
+          "mouth0": [
+            255.6,
+            205.2
+          ],
+          "mouth1": [
+            188.0,
+            229.5
+          ],
+          "mouth2": [
+            324.1,
+            230.1
+          ]
+        },
+        {
+          "mouth0": [
+            256.2,
+            215.3
+          ],
+          "mouth1": [
+            194.1,
+            234.5
+          ],
+          "mouth2": [
+            317.9,
+            234.0
+          ]
+        },
+        {
+          "mouth0": [
+            256.1,
+            221.4
+          ],
+          "mouth1": [
+            197.6,
+            238.5
+          ],
+          "mouth2": [
+            314.6,
+            237.8
+          ]
+        },
+        {
+          "mouth0": [
+            255.9,
+            222.6
+          ],
+          "mouth1": [
+            197.8,
+            240.3
+          ],
+          "mouth2": [
+            314.4,
+            239.8
+          ]
+        },
+        {
+          "mouth0": [
+            255.9,
+            221.5
+          ],
+          "mouth1": [
+            196.4,
+            240.8
+          ],
+          "mouth2": [
+            315.8,
+            240.6
+          ]
+        },
+        {
+          "mouth0": [
+            256.0,
+            219.5
+          ],
+          "mouth1": [
+            194.5,
+            240.9
+          ],
+          "mouth2": [
+            317.5,
+            241.0
+          ]
+        },
+        {
+          "mouth0": [
+            256.1,
+            216.9
+          ],
+          "mouth1": [
+            192.8,
+            241.1
+          ],
+          "mouth2": [
+            319.1,
+            241.1
+          ]
+        },
+        {
+          "mouth0": [
+            256.1,
+            214.1
+          ],
+          "mouth1": [
+            191.2,
+            241.1
+          ],
+          "mouth2": [
+            320.8,
+            241.2
+          ]
+        },
+        {
+          "mouth0": [
+            256.0,
+            211.6
+          ],
+          "mouth1": [
+            189.8,
+            241.0
+          ],
+          "mouth2": [
+            322.1,
+            241.0
+          ]
+        },
+        {
+          "mouth0": [
+            256.0,
+            210.0
+          ],
+          "mouth1": [
+            189.0,
+            240.9
+          ],
+          "mouth2": [
+            323.0,
+            240.9
+          ]
+        },
+        {
+          "mouth0": [
+            256.0,
+            209.5
+          ],
+          "mouth1": [
+            188.7,
+            240.8
+          ],
+          "mouth2": [
+            323.3,
+            240.8
+          ]
+        }
+      ]
+    },
+    "sansC": {
+      "frames": 12,
+      "loop": true,
+      "bodyCenter": [
+        256.0,
+        253.8
+      ],
+      "heart": [
+        256.0,
+        268.1
+      ],
+      "headR": 30.5,
+      "sheet": "hydre-sansC.png",
+      "frame_files": [
+        "sansC_00.png",
+        "sansC_01.png",
+        "sansC_02.png",
+        "sansC_03.png",
+        "sansC_04.png",
+        "sansC_05.png",
+        "sansC_06.png",
+        "sansC_07.png",
+        "sansC_08.png",
+        "sansC_09.png",
+        "sansC_10.png",
+        "sansC_11.png"
+      ],
+      "sync": "repos",
+      "hidden_heads": [
+        "C"
+      ],
+      "sockets": {
+        "C": [
+          256.0,
+          205.5
+        ],
+        "L": [
+          201.1,
+          232.4
+        ],
+        "R": [
+          310.9,
+          232.4
+        ]
+      }
+    },
+    "sansL": {
+      "frames": 12,
+      "loop": true,
+      "bodyCenter": [
+        256.0,
+        253.8
+      ],
+      "heart": [
+        256.0,
+        268.1
+      ],
+      "headR": 30.5,
+      "sheet": "hydre-sansL.png",
+      "frame_files": [
+        "sansL_00.png",
+        "sansL_01.png",
+        "sansL_02.png",
+        "sansL_03.png",
+        "sansL_04.png",
+        "sansL_05.png",
+        "sansL_06.png",
+        "sansL_07.png",
+        "sansL_08.png",
+        "sansL_09.png",
+        "sansL_10.png",
+        "sansL_11.png"
+      ],
+      "sync": "repos",
+      "hidden_heads": [
+        "L"
+      ],
+      "sockets": {
+        "C": [
+          256.0,
+          205.5
+        ],
+        "L": [
+          201.1,
+          232.4
+        ],
+        "R": [
+          310.9,
+          232.4
+        ]
+      }
+    },
+    "sansR": {
+      "frames": 12,
+      "loop": true,
+      "bodyCenter": [
+        256.0,
+        253.8
+      ],
+      "heart": [
+        256.0,
+        268.1
+      ],
+      "headR": 30.5,
+      "sheet": "hydre-sansR.png",
+      "frame_files": [
+        "sansR_00.png",
+        "sansR_01.png",
+        "sansR_02.png",
+        "sansR_03.png",
+        "sansR_04.png",
+        "sansR_05.png",
+        "sansR_06.png",
+        "sansR_07.png",
+        "sansR_08.png",
+        "sansR_09.png",
+        "sansR_10.png",
+        "sansR_11.png"
+      ],
+      "sync": "repos",
+      "hidden_heads": [
+        "R"
+      ],
+      "sockets": {
+        "C": [
+          256.0,
+          205.5
+        ],
+        "L": [
+          201.1,
+          232.4
+        ],
+        "R": [
+          310.9,
+          232.4
+        ]
+      }
+    },
+    "sansLC": {
+      "frames": 12,
+      "loop": true,
+      "bodyCenter": [
+        256.0,
+        253.8
+      ],
+      "heart": [
+        256.0,
+        268.1
+      ],
+      "headR": 30.5,
+      "sheet": "hydre-sansLC.png",
+      "frame_files": [
+        "sansLC_00.png",
+        "sansLC_01.png",
+        "sansLC_02.png",
+        "sansLC_03.png",
+        "sansLC_04.png",
+        "sansLC_05.png",
+        "sansLC_06.png",
+        "sansLC_07.png",
+        "sansLC_08.png",
+        "sansLC_09.png",
+        "sansLC_10.png",
+        "sansLC_11.png"
+      ],
+      "sync": "repos",
+      "hidden_heads": [
+        "L",
+        "C"
+      ],
+      "sockets": {
+        "C": [
+          256.0,
+          205.5
+        ],
+        "L": [
+          201.1,
+          232.4
+        ],
+        "R": [
+          310.9,
+          232.4
+        ]
+      }
+    },
+    "sansLR": {
+      "frames": 12,
+      "loop": true,
+      "bodyCenter": [
+        256.0,
+        253.8
+      ],
+      "heart": [
+        256.0,
+        268.1
+      ],
+      "headR": 30.5,
+      "sheet": "hydre-sansLR.png",
+      "frame_files": [
+        "sansLR_00.png",
+        "sansLR_01.png",
+        "sansLR_02.png",
+        "sansLR_03.png",
+        "sansLR_04.png",
+        "sansLR_05.png",
+        "sansLR_06.png",
+        "sansLR_07.png",
+        "sansLR_08.png",
+        "sansLR_09.png",
+        "sansLR_10.png",
+        "sansLR_11.png"
+      ],
+      "sync": "repos",
+      "hidden_heads": [
+        "L",
+        "R"
+      ],
+      "sockets": {
+        "C": [
+          256.0,
+          205.5
+        ],
+        "L": [
+          201.1,
+          232.4
+        ],
+        "R": [
+          310.9,
+          232.4
+        ]
+      }
+    },
+    "sansCR": {
+      "frames": 12,
+      "loop": true,
+      "bodyCenter": [
+        256.0,
+        253.8
+      ],
+      "heart": [
+        256.0,
+        268.1
+      ],
+      "headR": 30.5,
+      "sheet": "hydre-sansCR.png",
+      "frame_files": [
+        "sansCR_00.png",
+        "sansCR_01.png",
+        "sansCR_02.png",
+        "sansCR_03.png",
+        "sansCR_04.png",
+        "sansCR_05.png",
+        "sansCR_06.png",
+        "sansCR_07.png",
+        "sansCR_08.png",
+        "sansCR_09.png",
+        "sansCR_10.png",
+        "sansCR_11.png"
+      ],
+      "sync": "repos",
+      "hidden_heads": [
+        "C",
+        "R"
+      ],
+      "sockets": {
+        "C": [
+          256.0,
+          205.5
+        ],
+        "L": [
+          201.1,
+          232.4
+        ],
+        "R": [
+          310.9,
+          232.4
+        ]
+      }
+    }
+  },
+  "bite": {
+    "bitep00": {
+      "angle_deg": 0,
+      "frames": 10,
+      "loop": false,
+      "cell": [
+        1408,
+        1024
+      ],
+      "rootPivot": [
+        704.0,
+        154.5
+      ],
+      "sheet": "hydre-bitep00.png",
+      "frame_files": [
+        "bitep00_00.png",
+        "bitep00_01.png",
+        "bitep00_02.png",
+        "bitep00_03.png",
+        "bitep00_04.png",
+        "bitep00_05.png",
+        "bitep00_06.png",
+        "bitep00_07.png",
+        "bitep00_08.png",
+        "bitep00_09.png"
+      ],
+      "per_frame": [
+        {
+          "mouth": [
+            704.0,
+            269.0
+          ],
+          "neckLen_px": 91.4
+        },
+        {
+          "mouth": [
+            704.0,
+            251.9
+          ],
+          "neckLen_px": 73.1
+        },
+        {
+          "mouth": [
+            704.0,
+            411.6
+          ],
+          "neckLen_px": 243.8
+        },
+        {
+          "mouth": [
+            704.0,
+            611.3
+          ],
+          "neckLen_px": 457.1
+        },
+        {
+          "mouth": [
+            704.0,
+            753.8
+          ],
+          "neckLen_px": 609.5
+        },
+        {
+          "mouth": [
+            704.0,
+            810.9
+          ],
+          "neckLen_px": 670.5
+        },
+        {
+          "mouth": [
+            704.0,
+            788.1
+          ],
+          "neckLen_px": 646.1
+        },
+        {
+          "mouth": [
+            704.0,
+            594.1
+          ],
+          "neckLen_px": 438.9
+        },
+        {
+          "mouth": [
+            704.0,
+            411.6
+          ],
+          "neckLen_px": 243.8
+        },
+        {
+          "mouth": [
+            704.0,
+            309.0
+          ],
+          "neckLen_px": 134.1
+        }
+      ],
+      "note": "cellule 1408x1024, pivot centre-haut (704,147), px/u=corps ; poser rootPivot au socle de la tete qui mord, +/-15deg en code, etirement borne pour coller la cible"
+    },
+    "bitem60": {
+      "angle_deg": -60,
+      "frames": 10,
+      "loop": false,
+      "cell": [
+        1408,
+        1024
+      ],
+      "rootPivot": [
+        704.0,
+        154.5
+      ],
+      "sheet": "hydre-bitem60.png",
+      "frame_files": [
+        "bitem60_00.png",
+        "bitem60_01.png",
+        "bitem60_02.png",
+        "bitem60_03.png",
+        "bitem60_04.png",
+        "bitem60_05.png",
+        "bitem60_06.png",
+        "bitem60_07.png",
+        "bitem60_08.png",
+        "bitem60_09.png"
+      ],
+      "per_frame": [
+        {
+          "mouth": [
+            778.0,
+            226.3
+          ],
+          "neckLen_px": 91.4
+        },
+        {
+          "mouth": [
+            763.2,
+            217.8
+          ],
+          "neckLen_px": 73.1
+        },
+        {
+          "mouth": [
+            901.3,
+            297.7
+          ],
+          "neckLen_px": 243.8
+        },
+        {
+          "mouth": [
+            1073.9,
+            397.7
+          ],
+          "neckLen_px": 457.1
+        },
+        {
+          "mouth": [
+            1197.2,
+            469.1
+          ],
+          "neckLen_px": 609.5
+        },
+        {
+          "mouth": [
+            1246.5,
+            497.7
+          ],
+          "neckLen_px": 670.5
+        },
+        {
+          "mouth": [
+            1226.7,
+            486.3
+          ],
+          "neckLen_px": 646.1
+        },
+        {
+          "mouth": [
+            1059.1,
+            389.2
+          ],
+          "neckLen_px": 438.9
+        },
+        {
+          "mouth": [
+            901.3,
+            297.7
+          ],
+          "neckLen_px": 243.8
+        },
+        {
+          "mouth": [
+            812.5,
+            246.3
+          ],
+          "neckLen_px": 134.1
+        }
+      ],
+      "note": "cellule 1408x1024, pivot centre-haut (704,147), px/u=corps ; poser rootPivot au socle de la tete qui mord, +/-15deg en code, etirement borne pour coller la cible"
+    },
+    "bitem30": {
+      "angle_deg": -30,
+      "frames": 10,
+      "loop": false,
+      "cell": [
+        1408,
+        1024
+      ],
+      "rootPivot": [
+        704.0,
+        154.5
+      ],
+      "sheet": "hydre-bitem30.png",
+      "frame_files": [
+        "bitem30_00.png",
+        "bitem30_01.png",
+        "bitem30_02.png",
+        "bitem30_03.png",
+        "bitem30_04.png",
+        "bitem30_05.png",
+        "bitem30_06.png",
+        "bitem30_07.png",
+        "bitem30_08.png",
+        "bitem30_09.png"
+      ],
+      "per_frame": [
+        {
+          "mouth": [
+            746.7,
+            257.6
+          ],
+          "neckLen_px": 91.4
+        },
+        {
+          "mouth": [
+            738.2,
+            242.8
+          ],
+          "neckLen_px": 73.1
+        },
+        {
+          "mouth": [
+            817.9,
+            381.1
+          ],
+          "neckLen_px": 243.8
+        },
+        {
+          "mouth": [
+            917.5,
+            554.0
+          ],
+          "neckLen_px": 457.1
+        },
+        {
+          "mouth": [
+            988.7,
+            677.6
+          ],
+          "neckLen_px": 609.5
+        },
+        {
+          "mouth": [
+            1017.2,
+            727.0
+          ],
+          "neckLen_px": 670.5
+        },
+        {
+          "mouth": [
+            1005.8,
+            707.2
+          ],
+          "neckLen_px": 646.1
+        },
+        {
+          "mouth": [
+            909.0,
+            539.2
+          ],
+          "neckLen_px": 438.9
+        },
+        {
+          "mouth": [
+            817.9,
+            381.1
+          ],
+          "neckLen_px": 243.8
+        },
+        {
+          "mouth": [
+            766.6,
+            292.2
+          ],
+          "neckLen_px": 134.1
+        }
+      ],
+      "note": "cellule 1408x1024, pivot centre-haut (704,147), px/u=corps ; poser rootPivot au socle de la tete qui mord, +/-15deg en code, etirement borne pour coller la cible"
+    },
+    "bitep30": {
+      "angle_deg": 30,
+      "frames": 10,
+      "loop": false,
+      "cell": [
+        1408,
+        1024
+      ],
+      "rootPivot": [
+        704.0,
+        154.5
+      ],
+      "sheet": "hydre-bitep30.png",
+      "frame_files": [
+        "bitep30_00.png",
+        "bitep30_01.png",
+        "bitep30_02.png",
+        "bitep30_03.png",
+        "bitep30_04.png",
+        "bitep30_05.png",
+        "bitep30_06.png",
+        "bitep30_07.png",
+        "bitep30_08.png",
+        "bitep30_09.png"
+      ],
+      "per_frame": [
+        {
+          "mouth": [
+            661.3,
+            257.6
+          ],
+          "neckLen_px": 91.4
+        },
+        {
+          "mouth": [
+            669.8,
+            242.8
+          ],
+          "neckLen_px": 73.1
+        },
+        {
+          "mouth": [
+            590.1,
+            381.1
+          ],
+          "neckLen_px": 243.8
+        },
+        {
+          "mouth": [
+            490.5,
+            554.0
+          ],
+          "neckLen_px": 457.1
+        },
+        {
+          "mouth": [
+            419.3,
+            677.6
+          ],
+          "neckLen_px": 609.5
+        },
+        {
+          "mouth": [
+            390.8,
+            727.0
+          ],
+          "neckLen_px": 670.5
+        },
+        {
+          "mouth": [
+            402.2,
+            707.2
+          ],
+          "neckLen_px": 646.1
+        },
+        {
+          "mouth": [
+            499.0,
+            539.2
+          ],
+          "neckLen_px": 438.9
+        },
+        {
+          "mouth": [
+            590.1,
+            381.1
+          ],
+          "neckLen_px": 243.8
+        },
+        {
+          "mouth": [
+            641.4,
+            292.2
+          ],
+          "neckLen_px": 134.1
+        }
+      ],
+      "note": "cellule 1408x1024, pivot centre-haut (704,147), px/u=corps ; poser rootPivot au socle de la tete qui mord, +/-15deg en code, etirement borne pour coller la cible"
+    },
+    "bitep60": {
+      "angle_deg": 60,
+      "frames": 10,
+      "loop": false,
+      "cell": [
+        1408,
+        1024
+      ],
+      "rootPivot": [
+        704.0,
+        154.5
+      ],
+      "sheet": "hydre-bitep60.png",
+      "frame_files": [
+        "bitep60_00.png",
+        "bitep60_01.png",
+        "bitep60_02.png",
+        "bitep60_03.png",
+        "bitep60_04.png",
+        "bitep60_05.png",
+        "bitep60_06.png",
+        "bitep60_07.png",
+        "bitep60_08.png",
+        "bitep60_09.png"
+      ],
+      "per_frame": [
+        {
+          "mouth": [
+            630.0,
+            226.3
+          ],
+          "neckLen_px": 91.4
+        },
+        {
+          "mouth": [
+            644.8,
+            217.8
+          ],
+          "neckLen_px": 73.1
+        },
+        {
+          "mouth": [
+            506.7,
+            297.7
+          ],
+          "neckLen_px": 243.8
+        },
+        {
+          "mouth": [
+            334.1,
+            397.7
+          ],
+          "neckLen_px": 457.1
+        },
+        {
+          "mouth": [
+            210.8,
+            469.1
+          ],
+          "neckLen_px": 609.5
+        },
+        {
+          "mouth": [
+            161.5,
+            497.7
+          ],
+          "neckLen_px": 670.5
+        },
+        {
+          "mouth": [
+            181.3,
+            486.3
+          ],
+          "neckLen_px": 646.1
+        },
+        {
+          "mouth": [
+            348.9,
+            389.2
+          ],
+          "neckLen_px": 438.9
+        },
+        {
+          "mouth": [
+            506.7,
+            297.7
+          ],
+          "neckLen_px": 243.8
+        },
+        {
+          "mouth": [
+            595.5,
+            246.3
+          ],
+          "neckLen_px": 134.1
+        }
+      ],
+      "note": "cellule 1408x1024, pivot centre-haut (704,147), px/u=corps ; poser rootPivot au socle de la tete qui mord, +/-15deg en code, etirement borne pour coller la cible"
+    }
+  }
+}

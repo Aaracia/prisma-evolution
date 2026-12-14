@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PRISMA EVOLUTION</title>
+  <!-- U1 (v0.46.0) — REFONTE DE L'INTERFACE : Oxanium (nombres, ères néon et
+       hologramme) + Saira Condensed (èrealiste) + Atkinson Hyperlegible
+       (textes explicatifs). DSEG7 (chiffres de l'ère réelle) se charge par
+       @font-face jsdelivr DANS style.css. Chacune a son repli SYSTÈME :
+       le jeu reste lisible hors ligne. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"><!-- UI4 : DEUX polices — Oxanium (chiffres, titres) · Inter (libellés) -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-state="title">
+
+  <!-- ——— HUD2 (v0.55.2) — LE TERRAIN DEVIENT LE CENTRE DE L'ÉCRAN : les
+       DEUX BANDES LATÉRALES (U1 « borne verticale ») SONT MORTES — plus de
+       colonnes à gauche ni à droite ; le terrain occupe toute la hauteur.
+       Les infos essentielles vivent EN SUPERPOSÉ au bord du terrain (groupes
+       .hud-ov dans #stage, plus bas) ; le secondaire (SÉRIE · ARMES · détail
+       Puissance) passe DANS la PAUSE (section « Partie ») ; le MODE MENU des
+       bornes (Étoiles · Record · Sauts / Pactes · Codex · Options ·
+       Statistiques) vit DANS l'écran-titre (#menu-l / #menu-r, sous
+       JOUER/ARBRE). MÊMES IDS PARTOUT : syncHud et fillMenuBands continuent
+       d'écrire aux mêmes nœuds — seulement leur place change. La classe de
+       <body> porte toujours L'ÈRE (ui-neon / ui-holo / ui-reel). ——— -->
+
+  <div id="game-shell">
+    <!-- HUD2 — LA BARRE DU HAUT EST MORTE (U1) ET LES BANDES LATÉRALES AINSI
+         (HUD2) : VAGUE · SCORE · COQUE · PUISSANCE vivent SUPERPOSÉS au bord
+         du terrain, ci-dessous ; le combo et les ARMES vivent dans la PAUSE. -->
+
+    <div id="stage" class="ch">
+      <canvas id="game" width="600" height="800"></canvas>
+
+      <!-- HUD2 — LE HUD SUPERPOSÉ : de PETITS groupes au bord du terrain
+           (position absolute · panneau translucide --panel · rayon 10 px ·
+           padding 6 × 10 · ≤ 170 px · police UI4 ≥ 15 px — CSS .hud-ov).
+           pointer-events NONE sauf les boutons ; la VAGUE et le SCORE se
+           décalent SOUS la bande du boss quand elle est visible (CSS :has).
+           MÊMES IDS qu'aux anciennes bornes — syncHud ne change pas. -->
+      <div class="hud-ov" id="hud-tl"><!-- haut-gauche : VAGUE + capsules -->
+        <div class="hud-box" id="box-vague"><p class="cap" id="hud-wave-cap">Vague</p>
+          <div class="wave-row"><span class="num hud-big" id="hud-wave-n">1</span></div>
+          <p class="cap cap-sec" id="hud-sector">LA CEINTURE</p>
+          <p class="cap cap-sec hidden" id="hud-saut-hint">Saut obligatoire à la vague 60</p><!-- SAUT2a : rappel discret (vagues 40-59) — posé/retiré par syncHud -->
+          <i class="wave-bar" aria-hidden="true"><b id="hud-wave-fill"></b></i><!-- UI4 : la progression de la vague -->
+        </div>
+        <div class="hud-box hud-capsbox hidden" id="caps-box"><span id="hud-caps" class="hud-off"></span></div><!-- X18c : les capsules À COMPTE À REBOURS (MIROIR / FANTÔME) — la boîte se tait avec elles -->
+      </div>
+      <div class="hud-ov" id="hud-tr"><!-- haut-droite : SCORE -->
+        <div class="hud-box" id="box-score"><p class="cap">Score</p><p class="num hud-big" id="hud-score">0</p></div>
+      </div>
+      <div class="hud-ov" id="hud-bl"><!-- bas-gauche : COQUE + PUISSANCE -->
+        <div class="hud-box" id="box-coque"><p class="cap">Coque</p><div id="hud-lives" class="hud-ships"></div></div>
+        <div class="hud-box" id="box-pui"><p class="cap">Puissance</p>
+          <div class="num pui-tier" id="hud-pw">Palier I</div>
+        </div><!-- HUD2 : le détail Canon/Cadence (#hud-pw-detail) passe DANS la PAUSE (section « Partie ») -->
+      </div>
+      <div class="hud-ov" id="hud-br"><!-- bas-droite : PAUSE + JAUGE D'ULTIME -->
+        <!-- HUD2 — la TOUCHÉ PAUSE : petit bouton CLIQUABLE (icône ❚❚ + texte),
+             juste au-dessus de la jauge d'ultime (clic droit inchangé). -->
+        <button id="pause-btn" class="key key-b" type="button" title="Pause — le monde se gèle (clic droit)">❚❚ Pause</button>
+        <div class="hud-box" id="ult-box" title="L'ultime du vaisseau — DOUBLE CLIC ou E quand la jauge est pleine">
+          <p class="cap"><span id="hud-ult-nom">Escadrille</span><small class="cap-sub">double clic</small></p><!-- U4 §8 : le titre de la jauge = LE NOM seul ; « double clic » vit sur une 2ᵉ ligne plus petite -->
+          <div class="hud-stock" id="hud-ult"><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+      <div class="hud-ov" id="hud-bc"><!-- bas-centre : SAUT QUANTIQUE, seulement visible -->
+        <!-- X9b/S5 : LE SAUT QUANTIQUE — il n'apparaît qu'à la vague 40 ; le
+             texte DIT ce qu'il fait. SAUT2a : il ne TERMINE PLUS la partie — il
+             l'FAIT CONTINUER (cycle suivant, vague 1, DA à zéro — dégâts +50 %,
+             ennemis ×3 ; forcé à la vague 60, sans « PAS ENCORE »). -->
+        <button id="saut-btn" class="key key-b hidden" type="button" title="La partie CONTINUE : cycle suivant, vague 1 — dégâts +50 %, ennemis ×3">⟲ SAUT QUANTIQUE</button>
+      </div>
+
+      <!-- X10d — LA BANDE DU BOSS : DANS l'aire de jeu, en haut, toute la
+           largeur (nom · barre de PV fine · chrono). Plus jamais dans le HUD. -->
+      <div id="boss-strip" class="hidden">
+        <span id="boss-name"></span>
+        <i id="boss-bar"><b id="boss-fill"></b></i>
+        <em id="boss-traits"></em><!-- X27 : une icône CUITe par trait du boss — à droite de la piste -->
+        <em id="boss-bars" class="num">×1</em>
+        <span id="boss-info" class="num"></span>
+      </div>
+
+      <!-- U2 — LES ANNONCES CENTRALES VIVENT DANS LE DOM : une file d'attente
+           (UNE à la fois), EN HAUT DU TERRAIN, sous la bande du boss quand
+           elle vit. Le texte est écrit par main.js AU CHANGEMENT d'annonce
+           seul ; c'est l'ÈRE qui habille la bannière (CSS plus bas). -->
+      <div id="announce" aria-live="polite"><span id="announce-t"></span></div>
+
+      <!-- X9a : LE DÉFI DU BOSS en vague de FARM — bouton + conseil dans UN
+           bandeau opaque. X15a : le conseil UNE ligne, sans « B — … ». -->
+      <div id="farm-zone" class="hidden">
+        <button id="farm-btn" type="button">⚔ AFFRONTER LE BOSS</button>
+        <p id="farm-hint">Ou entraîne-toi encore pour gagner de l'or.</p>
+      </div>
+
+      <!-- X23b — L'APPEL DE L'ESCADRILLE SORT DE LA BARRE DU HAUT : bouton ROND
+           (≈ 64 px) en BAS À DROITE de l'aire, AU-DESSUS de la ligne pointillée
+           des vies — la barre retrouve la disposition X22. S2 : l'ÉLAN et la
+           SURCHARGE sont morts — RIEN ne recouvre plus la barre du haut. Le
+           bouton porte L'ULTIME DU VAISSEAU (nom + glyphe) ; l'ANNEAU SVG se
+           remplit en DÉGÂTS ; DORÉ PULSANT quand PRÊT. Touche E inchangée.
+           Caché (.hidden) tant qu'aucun héros n'est débloqué. -->
+      <button id="raid-btn" class="hidden" type="button" title="Ultime du vaisseau (E) — l'anneau se remplit en dégâts">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <circle class="raid-track" cx="32" cy="32" r="28"></circle>
+          <circle class="raid-ring" cx="32" cy="32" r="28"></circle>
+        </svg>
+        <span class="raid-ico" aria-hidden="true"><!-- X24b : UN GLYPHE PAR ULTIME —
+          le CSS n'affiche QUE celui de data-ult (posé par main.js, ultiHudLabel) :
+          escadrille = chevrons · rayon = trait vertical · orbe = cercle · nova =
+          anneau · nuée = trois points · bombe = cercle à mèche. -->
+          <svg class="g g-fleche" viewBox="0 0 32 32"><path d="M7 16.5 L16 7 L25 16.5 M7 26 L16 16.5 L25 26" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="g g-traqueur" viewBox="0 0 32 32"><path d="M16 9 V27" stroke="currentColor" stroke-width="9" opacity="0.35" stroke-linecap="round"/><path d="M16 5 V27" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>
+          <svg class="g g-ricochet" viewBox="0 0 32 32"><circle cx="16" cy="16" r="9.5" fill="currentColor"/></svg>
+          <svg class="g g-belier" viewBox="0 0 32 32"><circle cx="16" cy="16" r="9.5" fill="none" stroke="currentColor" stroke-width="3.6"/></svg>
+          <svg class="g g-essaim" viewBox="0 0 32 32"><circle cx="8" cy="16" r="3.4" fill="currentColor"/><circle cx="16" cy="16" r="3.4" fill="currentColor"/><circle cx="24" cy="16" r="3.4" fill="currentColor"/></svg>
+          <svg class="g g-demolisseur" viewBox="0 0 32 32"><circle cx="16" cy="19.5" r="8.5" fill="currentColor"/><path d="M16 11 C16 8 18.5 7.5 20 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="21" cy="4" r="2.2" fill="currentColor"/></svg>
+        </span>
+        <span class="raid-nom num" aria-hidden="true"></span><!-- X24 : LE NOM de l'ultime du vaisseau — posé par main.js (ultiHudLabel) -->
+      </button>
+
+      <!-- X14a1 — LE ⏸ DU BAS À GAUCHE EST MORT : le clic DROIT (partout) est
+           LA pause, seule. X15a : LE II DU HUD EST MORT AUSSI (tablette : le
+           bouton rond du coin haut droit — CSS pointer:coarse). -->
+
+      <!-- U3b — #overlay A QUITTÉ #stage : il vit APRÈS #hud-r, ENFANT DIRECT
+           DE BODY (le clip-path de .ch l'emprisonnait dans la colonne). -->
+
+      <!-- X12a — L'ÉCRAN DÉDIÉ DU SAUT QUANTIQUE : titre, LE gros chiffre
+           « dégâts ×A → ×B », la ligne du butin et DEUX boutons — « SAUTER »
+           (or, principal) et « PAS ENCORE ». Les options et la version vivent
+           dans la pause (plus jamais ici : ni 2× la version, ni boutons flottants). -->
+      <div id="saut-overlay">
+        <h2 class="panel-title saut-gold">⟲ SAUT QUANTIQUE</h2>
+        <p id="saut-sub" class="panel-sub"></p>
+        <p id="saut-big" class="num"></p>
+        <p id="saut-line" class="num"></p>
+        <!-- ARB2 §3 — le bloc « <VAISSEAU> — +X XP » de la VICTOIRE (le saut) :
+             même barre animée que le game over, rempli par fillArbGain. -->
+        <div id="arb-gain-s" class="hidden"></div>
+        <div id="saut-actions">
+          <button id="saut-go" type="button">SAUTER</button>
+          <button id="saut-no" class="ch" type="button">PAS ENCORE</button>
+        </div>
+      </div>
+
+      <!-- PAU2 — LE MENU PAUSE A QUITTÉ #stage : ENFANT DIRECT DE BODY, juste
+           APRÈS #game-shell (école U2c/U3b — le clip-path de .ch l'emprisonnait
+           dans la colonne du terrain ~670 px). Voir le bloc plus bas. -->
+
+      <!-- U2c : L'ÉCRAN DE DRAFT A QUITTÉ #stage — il vit APRÈS #hud-r, ENFANT
+           DIRECT DE BODY : #stage porte .ch (clip-path + isolation) qui PIÉGEAIT
+           le voile fixed DANS la colonne du terrain (cartes coupées par les
+           bornes). Voir le bloc plus bas. -->
+
+      <!-- R3b : écran BUILD (TAB) — le build figé pour la lecture -->
+      <div id="build-overlay">
+        <h2 class="panel-title">Build</h2>
+        <p id="build-ver" class="panel-sub"></p><!-- S2 : version dans l'écran BUILD -->
+        <div id="build-body"></div>
+        <button id="build-close" class="ch" type="button">REPRENDRE — TAB</button>
+      </div>
+
+      <!-- R3b : bannière d'ÉVOLUTION (légendaire auto) — toast hors boucle -->
+      <div id="evo-toast" class="ch" aria-hidden="true"></div>
+
+      <!-- X6b : LE CODEX — 3 onglets, rendu par main.js depuis les tables -->
+      <div id="codex-overlay">
+        <h2 class="panel-title">Codex</h2>
+        <div id="codex-tabs">
+          <button class="codex-tab sel ch" type="button" data-tab="ennemis">ENNEMIS</button>
+          <button class="codex-tab ch" type="button" data-tab="cartes">CARTES</button>
+          <button class="codex-tab ch" type="button" data-tab="boss">BOSS</button>
+          <button class="codex-tab ch" type="button" data-tab="evenements">ÉVÉNEMENTS</button>
+        </div>
+        <p class="panel-sub" id="codex-sub"></p>
+        <div id="codex-body"></div>
+        <button id="codex-close" class="ch" type="button">RETOUR</button>
+      </div>
+    </div><!-- /#stage -->
+  </div><!-- /#game-shell -->
+
+  <!-- ——— PAU1 (v0.55.6) / PAU2 (v0.55.7) — LE MENU PAUSE REFAIT D'APRÈS LA
+       MAQUETTE DA (da-revue/lot13/pause-maquette.png) : en-tête ❚❚ + « PAUSE »
+       + la ligne d'infos (Score / Record / Vague / Version), le GROS bouton
+       REPRENDRE, une grille 2 COLONNES (gauche : PARTIE · SAUT QUANTIQUE
+       · COMMANDES — droite : PATRONS · OPTIONS) et, en bas, les liens soulignés
+       BUILD | QUITTER. PAU2 : ENFANT DIRECT DE BODY en position FIXED — le
+       voile couvre TOUTE la FENÊTRE (terrain flouté derrière), le contenu vit
+       dans une boîte de max 980 px. PAU3 : la pause TIENT dans l'écran — la
+       ligne « ▸ Compétences » est retirée du rendu (main.js, renderAtelier),
+       le contenu est compacté et SEUL le corps de la grille défile : la barre
+       du bas (BUILD | QUITTER | CODEX) reste FIXE — Quitter toujours visible.
+       MÊMES IDS PARTOUT : syncHud, refreshPanels
+       et renderAtelier écrivent aux mêmes nœuds (X10a/X15a/X12a/U2c : la pause
+       apprend toujours les commandes, porte la chaleur 🔥 et vit les options +
+       la version). ——— -->
+  <div id="pause-overlay">
+    <header class="p-head">
+      <!-- U2 : le titre PARLE L'ÈRE — l'icône ❚❚ est L'ACCENT (--acc). -->
+      <h2 class="panel-title p-title"><span class="p-ico" aria-hidden="true">❚❚</span>Pause</h2>
+      <!-- X10d — SCORE · RECORD · VAGUE · VERSION (séparateurs « / » comme la maquette ; le texte est posé par syncHud). -->
+      <p id="pause-stats"></p>
+      <!-- X15a : la CHALEUR 🔥 a quitté le HUD — déplacée ici. -->
+      <p id="pause-heat" class="num off"></p>
+    </header>
+
+    <!-- U2 — REPRENDRE : LE gros bouton de la maquette (fond cyan, icône
+         ▶ posée par le CSS). Le clic droit reprend toujours la vague. -->
+    <button id="pause-resume" type="button">REPRENDRE</button>
+
+    <div class="p-grid">
+      <!-- ——— COLONNE GAUCHE : PARTIE · SAUT QUANTIQUE · COMMANDES ——— -->
+      <div class="p-col">
+        <!-- HUD2 — LA SECTION « PARTIE » : le secondaire des anciennes bornes
+             vit DANS la pause — SÉRIE (barre + ×N), ARMES (tuiles 56 px) et
+             Puissance (canon · cadence en SEGMENTS, maquette lot13). MÊMES
+             NŒUDS DOM : syncHud continue de les remplir. -->
+        <section id="pause-partie" class="p-panel" aria-label="Partie">
+          <h3 class="cmds-head">PARTIE</h3>
+          <div id="box-serie" class="p-line serie">
+            <span class="cap">Série</span><!-- UI4 : libellés discrets -->
+            <i class="vbar p-vbar"><b id="hud-serie-bar"></b></i>
+            <p class="num hud-mult off" id="hud-combo">×1</p>
+          </div>
+          <div id="box-armes" class="p-line col">
+            <span class="cap">Armes</span><!-- UI4 : libellés discrets -->
+            <div class="hud-mods" id="hud-mods"></div><!-- PAU2 : les modules en TUILES — abréviation courte + niveau -->
+          </div>
+          <p class="cap">Puissance</p>
+          <p class="cap cap-sec" id="hud-pw-detail">Canon 0 · Cadence 0</p><!-- UI4 : palier PW + niveaux canon/cadence — DANS la pause -->
+          <div class="p-line"><span class="cap cap-sec">Canon</span><i class="p-segs" id="pw-canon-segs" aria-hidden="true"></i></div><!-- PAU1 : barres en segments cyan (remplies par syncHud) -->
+          <div class="p-line"><span class="cap cap-sec">Cadence</span><i class="p-segs" id="pw-cad-segs" aria-hidden="true"></i></div>
+        </section>
+
+        <!-- X9b/SAUT2a — LE SAUT QUANTIQUE : la bordure MAGENTA de la
+             maquette (icône » posée par le CSS), visible seulement quand le
+             saut est possible ; le gain chiffré se lit dans son texte. -->
+        <button id="saut-side" class="p-saut hidden" type="button">SAUT QUANTIQUE</button>
+
+        <!-- X15a — L'ENCADRÉ COMMANDES : les TOUCHES en capsules (maquette),
+             #pause-gest est rempli par main.js avec UNE phrase propre au
+             vaisseau choisi (table VAISSEAUX). -->
+        <section id="pause-cmds" class="p-panel" aria-label="Commandes">
+          <h3 class="cmds-head">COMMANDES</h3>
+          <p class="cmd-line"><span class="kc">Z</span><span class="kc">Q</span><span class="kc">S</span><span class="kc">D</span><em>Bouger · Viser au clavier</em></p>
+          <p class="cmd-line"><span class="kc">Souris</span><em>Viser<span id="pause-gest"></span></em></p>
+          <p class="cmd-line"><span class="kc">Clic gauche</span><em>Tirer (maintenu)</em></p>
+          <p class="cmd-line"><span class="kc">TAB</span><em>Améliorer</em><b>·</b><span class="kc">M</span><em>Son</em><b>·</b><span class="kc">Clic droit</span><em>Pause</em></p>
+        </section>
+      </div>
+
+      <!-- ——— COLONNE DROITE : PATRONS · OPTIONS ——— -->
+      <div class="p-col">
+        <!-- U2c/PAU2 — LA COLONNE PATRONS (les 5 formes + les cartes tenues) :
+             AU MOINS 4 patrons SANS DÉFILEMENT (le panneau ne défile plus —
+             refreshPanels continue). Même nœud DOM, mêmes handlers. -->
+        <aside id="panel-build" aria-label="Patrons">
+          <div class="sp-head">
+            <h2>Patrons</h2>
+            <button class="gloss-btn" type="button" title="Le glossaire des mots-clés">?</button>
+          </div>
+          <div id="panel-build-body" class="sp-body"></div>
+        </aside>
+
+        <!-- X12a — LES OPTIONS + la version : QUE dans la pause. La maquette
+             (Musique · Effets puis les 4 pastilles Son/Flashs/Chiffres/
+             Secousses — TOUS au MÊME modèle « Libellé ● ») ; PAU2 : les
+             GRAPHISMES (X18b) et la LARGEUR du terrain (WID1), chacun sur sa
+             ligne, sous les interrupteurs ; la forge en pause suit. -->
+        <section class="p-panel" aria-label="Options">
+          <h3 class="cmds-head">OPTIONS</h3>
+          <!-- X10e/U2 : les DEUX volumes — mémorisés (storage.js). -->
+          <div id="pause-opts">
+            <label id="music-row" title="Volume de la musique (mémorisé)"><span class="vol-name">Musique</span>
+              <input id="music-vol" type="range" min="0" max="100" step="5">
+              <span id="music-vol-n" class="num"></span>
+            </label>
+            <label id="sfx-row" title="Volume des effets (mémorisé)"><span class="vol-name">Effets</span>
+              <input id="sfx-vol" type="range" min="0" max="100" step="5">
+              <span id="sfx-vol-n" class="num"></span>
+            </label>
+          </div>
+          <!-- U1/PAU2 — LES 4 INTERRUPTEURS : MÊME forme « Libellé ● » (pastille
+               arrondie, allumée = point cyan, éteinte = point gris). -->
+          <div id="pause-switches">
+            <button id="sound-btn" type="button" title="Couper / remettre le son (M)"></button>
+            <button id="flash-btn" type="button" title="Réduire les flashs et le mini-zoom (photosensibilité)">Flashs</button>
+            <button id="dmg-num-btn" type="button" title="Afficher / masquer les chiffres de dégâts">Chiffres</button>
+            <button id="shake-btn" type="button" title="Réduire les secousses d'écran (accessibilité)">Secousses</button>
+          </div>
+          <div id="pause-extras">
+            <!-- X18b — PAU2 : UNE LIGNE PROPRE, sous les interrupteurs. -->
+            <button id="ere-btn" type="button" title="Graphismes : ÉVOLUTIFS (réalisme au fil des vagues) · CLASSIQUES (ères néon)">◆ Graphismes</button>
+            <!-- WID1/PAU2 : LA LARGEUR DU TERRAIN — sa PROPRE ligne (libellé ·
+                 curseur 600 → 768 pas de 24 · valeur · « APPLIQUER ») ; rien ne
+                 sort plus du panneau. -->
+            <div id="field-w-row">
+              <label for="field-w-range" title="Largeur du terrain : 600 → 768 px (pas de 24)">Largeur</label>
+              <input id="field-w-range" type="range" min="600" max="768" step="24">
+              <span id="field-w-val" class="num"></span>
+              <button id="field-w-apply" type="button">APPLIQUER</button>
+              <span id="field-w-note" class="cap">(recharge le jeu)</span>
+            </div>
+          </div>
+          <!-- U2c — LA FORGE EN PAUSE : les sections COMPÉTENCES / ÉQUIPEMENT
+               (renderAtelier). PAU2 : la jauge MANA « 100/100 » et le « touches
+               1-2-3-4 » du résumé sont MORTS (CSS — mécanique morte). -->
+          <div id="pause-atelier" aria-label="Forge">
+            <div id="atl-mana" title="Se recharge avec le temps"><i id="atl-mana-fill"></i><span id="atl-mana-txt" class="num">100/100</span></div>
+            <div id="pause-atel-body" class="sp-body"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- U2/X15a — LE PIED DE LA MAQUETTE : liens soulignés BUILD | QUITTER
+         (+ le petit lien CODEX, discret). BUILD ouvre l'écran Build figé et
+         y REVIENT ; QUITTER retourne au titre (showMenu) sans passer par la
+         mort — la même porte que les écrans entre parties. -->
+    <footer class="p-foot">
+      <button id="pause-build" type="button">BUILD</button><b aria-hidden="true">|</b>
+      <button id="pause-quit" type="button">QUITTER</button><b aria-hidden="true">·</b>
+      <button id="codex-btn" class="link-quiet" type="button" title="Effacer les rencontres mémorisées — les bannières « première fois » se rejoueront">CODEX</button>
+    </footer>
+  </div>
+
+  <!-- HUD2 — LA BANDE DROITE EST MORTE : sa JAUGE D'ULTIME et son bouton
+       PAUSE vivent en bas-droite du terrain (#hud-br) ; LE SAUT QUANTIQUE,
+       en bas au centre (#hud-bc — visible seulement à la vague 40+) ;
+       SÉRIE · ARMES passent DANS la PAUSE (section « Partie », plus bas) ;
+       le MODE MENU (Pactes · Codex · Options · Statistiques — #menu-r) vit
+       DANS l'écran-titre, sous JOUER/ARBRE. O1 — LE BOUTON « FORGE » EST
+       MORT : la forge suit LA TABLE des vagues (FORGE_PAR_VAGUE). -->
+
+  <!-- U3b — L'ÉCRAN-TITRE (ET LE GAME OVER) SORT DE #stage : ENFANT DIRECT DE
+       BODY en position FIXED (école U2c) — le clip-path de #stage (.ch)
+       l'emprisonnait dans la colonne du terrain : « GEO SWARM » rogné en haut,
+       cartes qui débordent, rangée JOUER par-DESSUS. Maintenant : titre ENTIER
+       en haut, grille 3 × 2 de cartes 176 × 236, UNE rangée JOUER (2/3) +
+       ARBRE ✧ (1/3) — tout tient en 1024 × 768 sans chevauchement. -->
+  <div id="overlay">
+    <h1 id="overlay-title">PRISMA EVOLUTION</h1>
+    <p id="overlay-sub"></p>
+    <!-- Choix du vaisseau (écran-titre) : X14a3 — « CHOISIS TON VAISSEAU » :
+         six cartes en deux rangées de trois, CONSTRUITES par main.js depuis
+         la table VAISSEAUX (démos animées en boucle + prix ✧, S5). -->
+    <div id="ship-picker"></div>
+    <p id="fav-patrons" class="hidden" aria-hidden="true"></p><!-- X4c : les patrons favoris méta -->
+    <div id="menu-btns">
+      <button id="play-btn" type="button">JOUER</button>
+      <!-- U3b — UNE SEULE rangée (maquette d1-titre) : JOUER (2/3) + ARBRE
+           (1/3 — ARB2 : le « ✧ » est mort, l'arbre se paie en POINTS).
+           VAISSEAUX EST MORTU (on est déjà dessus — la grille achète et
+           choisit) ; CODEX · OPTIONS · PACTES vivent dans le panneau droit.
+           AU GAME OVER, ce MÊME bouton (« ARBRE ») vit à côté de « REJOUER ». -->
+      <button id="arbre-btn" class="ch" type="button">ARBRE</button>
+    </div>
+    <!-- HUD2 — LE MODE MENU DES ANCIENNES BANDES VIT DANS L'ÉCRAN-TITRE,
+         SOUS les boutons JOUER/ARBRE (constat u3 §2, maquette d1-titre) :
+         UNE rangée de 3 PETITES CASES CHIFFRÉES (Étoiles · Record · Sauts
+         quantiques — #menu-l), puis UNE rangée de BOUTONS (Pactes · Codex ·
+         Options · Statistiques — #menu-r). Mêmes ids, même style UI4 :
+         fillMenuBands continue de les remplir ; la bascule titre/jeu vit
+         dans data-state (CSS .hud-menu). O1 : la case OR est MORT. -->
+    <div class="hud-menu" id="menu-l">
+      <div class="hud-box"><p class="cap">Étoiles</p><p class="num hud-big" id="menu-etoiles">0</p></div>
+      <div class="hud-box"><p class="cap">Record</p><p class="num hud-big" id="menu-record">—</p>
+        <p class="cap cap-sec">vague atteinte</p></div>
+      <div class="hud-box"><p class="cap">Sauts quantiques</p><p class="num hud-big" id="menu-sauts">0</p></div>
+    </div>
+    <div class="hud-menu" id="menu-r">
+      <!-- UI4b §1 — LA CARTE PACTES (constat ui4b-constat.png) : dans la
+           rangée du titre, ELLE EST LE BOUTON « Pactes » — le total vit dans
+           « N pactes · gérer », qui ouvre l'écran EXISTANT des pactes
+           (openHangar, où vivent les interrupteurs). La liste des pactes
+           ACTIFS (#menu-pactes) reste dans le DOM, cachée au titre (CSS). -->
+      <div class="pact-card" id="pact-card">
+        <p class="cap">Pactes</p>
+        <div id="menu-pactes"></div>
+        <button id="pact-gerer" type="button">8 pactes · gérer</button>
+      </div>
+      <button id="codex-open-btn" type="button">CODEX</button><!-- X6b — déplacé ICI par U3b (maquette) -->
+      <button id="options-btn" type="button">OPTIONS</button><!-- U3b : ouvre la PAUSE — le seul endroit des options -->
+      <button id="stats-open-btn" type="button">STATISTIQUES</button><!-- DB1 : ouvre stats.html dans un NOUVEL onglet -->
+    </div>
+    <!-- ARB2 §4 — l'ANNONCE UNIQUE du premier lancement (drapeau x6.vuArb) :
+         « Nouveau : chaque vaisseau a son arbre… » — posée par showMenu. -->
+    <p id="arb-annonce" class="hidden"></p>
+    <!-- ARB2 §3 — le bloc « <VAISSEAU> — +X XP » du GAME OVER : barre d'XP qui
+         se remplit en 1,2 s + « Niveau N ! » si le niveau monte. Rempli par
+         fillArbGain (window.__lastNavGain). Le bouton ARBRE vit DANS #menu-btns. -->
+    <div id="arb-gain" class="hidden"></div>
+    <p id="overlay-text"></p>
+  </div>
+
+  <!-- U2c — « CHOISIS UNE CARTE » : ENFANT DIRECT DE BODY (plus dans #stage,
+       dont le clip-path + l'isolation enfermaient le voile) : position FIXED,
+       les 3 cartes de 236 px se centrent DANS LA FENÊTRE — entières en
+       1024 × 768 (3 × 236 + 2 × 26 = 760 px), AU-DESSUS des bornes (z 40 > 7).
+       S1 : LE SEUL écran entre les vagues (3 cartes du pool, UNE prise) ; le
+       COFFRE du boss l'a aussi (duos/forge/module). -->
+  <div id="draft-overlay">
+    <h2 class="panel-title" id="draft-title">Choisis une carte</h2>
+    <button id="gloss-draft" class="gloss-btn gloss-inline" type="button" title="Le glossaire des mots-clés">?</button>
+    <div id="draft-cards"></div>
+    <!-- F1 — RELANCE et BANNISSEMENT : la ligne d'outils SOUS les cartes (les
+         .key sont les boutons de panneau des ères — forge comprise). Textes ≥ 15 px. -->
+    <div id="draft-tools">
+      <button id="draft-reroll" class="key" type="button" title="Relancer les 3 cartes (R)">Relancer (R) · 1</button>
+      <button id="draft-ban" class="key" type="button" title="Bannir la carte visée pour la partie (B)">Bannir : 1</button>
+    </div>
+    <p id="draft-hint">← → puis Espace — ou clique une carte</p>
+  </div>
+
+  <!-- S5 : LES DEUX ÉCRANS ENTRE LES PARTIES VITENT HORS de #stage — le clip-path
+       écran, sans rognage — l'ARBRE ✧ exige 760 px). UN SEUL panneau, DEUX
+       MODES posés par main.js (applyHangarMode) : « Vaisseaux » (cartes +
+       maîtrise + PACTES) et « Arbre ✧ » (l'arbre + les rangées Reliques et
+       Hangar). Le titre suit le mode (#hangar-title) ; LE SOLDE ✧ est unique. -->
+  <div id="hangar-overlay">
+    <h2 class="panel-title" id="hangar-title">Vaisseaux</h2>
+    <p id="hangar-credits" class="panel-sub"></p><!-- S5 : « ✧ N ÉTOILES » — LA seule monnaie -->
+    <div id="hangar-ships"></div><!-- LES VAISSEAUX — cartes + maîtrise (remplies par main.js) -->
+    <p id="hangar-lack" class="pick-lack hidden" aria-live="polite"></p><!-- S5 : le refus S'EXPLIQUE (école B1) -->
+    <!-- S5 : LES PACTES DE CHALEUR RESTENT AVANT LA PARTIE — sur l'écran
+         VAISSEAUX (les interrupteurs actuels, inchangés). -->
+    <div id="chantier-pacte" class="hidden">
+      <p class="panel-sub heat-title">PACTE DE CHALEUR <b id="hangar-heat-n"></b></p>
+      <div id="hangar-heat"></div>
+    </div>
+    <!-- ARB2 : le mode « arbre » a QUITTÉ ce panneau — l'ARBRE DU VAISSEAU vit
+         dans #arb-overlay (fixed z 40, maquette d1-arbre, ouvert par openArb).
+         Le HANGAR, la rangée RELIQUES et le vieil arbre à 31 nœuds ✧ restaient
+         MORTS d'ARB1c ; le solde ✧ (#hangar-credits) reste affiché — il sert
+         aux vaisseaux et aux pactes. -->
+    <button id="back-btn" class="ch" type="button">RETOUR</button>
+  </div>
+
+  <!-- ——— X10d LA COLONNE DES PATRONS (gauche) : 5 formes géométriques qui se
+       REMPLISSENT selon l'investissement ; clic/survol → les cartes du patron.
+       Reconstruit SEULEMENT au changement (refreshPanels, 4 Hz max). ——— -->
+  <!-- ——— LA COLONNE DROITE + LES PATRONS : en grand, deux colonnes fixes
+       dans les gouttières. En étroit (< 1200 px — X11a), #side-wrap devient un
+       TIROIR BAS (Patrons compris) ouvert par « Build · Atelier » — le
+       body.sp-open decide. Les deux vivent DANS #side-wrap pour que le
+       tiroir les empile tous les deux. ——— -->
+  <div id="side-wrap">
+    <!-- U2c : #panel-build (PATRONS + DUOS) A DÉMÉNAGÉ DANS LA PAUSE — le
+         tiroir du bas ne garde QUE la forge (même contenu que le panneau
+         glissant ≥ 861 px : titre, or, 4 lignes, ACHAT AUTO). -->
+
+    <div id="side-col-right" data-tab="effets">
+      <nav id="side-tabs" aria-label="Panneaux de jeu">
+        <!-- O1 : l'onglet ATELIER est MORT (la forge suit LA TABLE) — Effets
+             devient LE panneau par défaut de la colonne droite. -->
+        <button class="side-tab sel ch" type="button" data-tab="effets">Effets</button>
+        <button class="side-tab ch" type="button" data-tab="stats">Stats</button>
+      </nav>
+
+      <aside id="panel-effets" class="side-panel ch hidden" aria-label="Effets actifs">
+        <div class="sp-head"><h2>Effets</h2></div>
+        <div id="panel-active-body" class="sp-body"></div>
+      </aside>
+
+      <aside id="panel-stats" class="side-panel ch hidden" aria-label="Tes stats">
+        <div class="sp-head"><h2>Stats</h2></div>
+        <div id="panel-stats-body" class="sp-body"></div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- X8a : la fiche détaillée (survol d'une carte) et le GLOSSAIRE -->
+  <div id="fiche" class="ch" hidden></div>
+  <div id="gloss-overlay" hidden>
+    <div class="gloss-card ch">
+      <h2 class="panel-title gloss-title">Glossaire</h2>
+      <div id="gloss-body"></div>
+      <button id="gloss-close" type="button">FERMER</button>
+    </div>
+  </div>
+
+  <!-- ARB2 — L'ÉCRAN ARBRE DU VAISSEAU (maquette d1-arbre) : ENFANT DIRECT DE
+       BODY, position FIXED inset 0 z 40 AU-DESSUS des bornes (école U2c/U3b —
+       JAMAIS dans #stage, dont le clip-path l'emprisonnait). TOUT est rempli
+       par renderArb (main.js) ; classes préfixées arb- ; les 3 ères vivent
+       dans style.css (body.ui-neon / ui-holo / ui-reel). En DERNIER de body :
+       à z-index égal, il se PEINT au-dessus de #overlay. -->
+  <div id="arb-overlay" class="hidden"></div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

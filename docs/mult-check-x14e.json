@@ -1,0 +1,488 @@
+{
+ "note": "MULT-CHECK X14e (tools/mult-check.cjs) — DPS(après)/DPS(avant) par source × vaisseau, stand X14d (build moyen, cible unique). ÉCHEC si rapport < 60 % de celui de la Flèche.",
+ "quick": false,
+ "fails": [],
+ "errs": 0,
+ "cells": {
+  "fleche|atl-canon": {
+   "before": 79.28,
+   "after": 542.99,
+   "ratio": 6.84901614530777
+  },
+  "fleche|atl-cadence": {
+   "before": 79.28,
+   "after": 76.91,
+   "ratio": 0.97010595358224
+  },
+  "fleche|atl-armement": {
+   "before": 79.28,
+   "after": 110.75,
+   "ratio": 1.3969475277497476
+  },
+  "fleche|hero": {
+   "before": 79.28,
+   "after": 163.88,
+   "ratio": 2.067103935418769
+  },
+  "fleche|skill-frappe": {
+   "before": 79.28,
+   "after": 842.55,
+   "ratio": 10.62752270433905
+  },
+  "fleche|skill-midas": {
+   "before": 79.28,
+   "after": null,
+   "ratio": null
+  },
+  "fleche|skill-clone": {
+   "before": 79.28,
+   "after": null,
+   "ratio": null
+  },
+  "fleche|skill-cri": {
+   "before": 79.28,
+   "after": 77.97,
+   "ratio": 0.9834762865792129
+  },
+  "fleche|tree-dmg": {
+   "before": 79.28,
+   "after": 88.63,
+   "ratio": 1.1179364278506558
+  },
+  "fleche|tree-cad": {
+   "before": 79.28,
+   "after": 76.66,
+   "ratio": 0.9669525731584258
+  },
+  "fleche|tree-crit": {
+   "before": 79.28,
+   "after": 83.83,
+   "ratio": 1.0573915237134208
+  },
+  "fleche|relique": {
+   "before": 79.28,
+   "after": 154.21,
+   "ratio": 1.9451311806256308
+  },
+  "fleche|carte-puissance": {
+   "before": 79.28,
+   "after": 115.71,
+   "ratio": 1.459510595358224
+  },
+  "fleche|carte-cadence": {
+   "before": 79.28,
+   "after": 77.46,
+   "ratio": 0.9770433905146316
+  },
+  "fleche|combo": {
+   "before": 79.28,
+   "after": 77.35,
+   "ratio": 0.9756559031281533
+  },
+  "fleche|maitrise": {
+   "before": 61.35,
+   "after": 79.28,
+   "ratio": 1.2922575387123065
+  },
+  "ricochet|atl-canon": {
+   "before": 35.55,
+   "after": 246.49,
+   "ratio": 6.933614627285515
+  },
+  "ricochet|atl-cadence": {
+   "before": 35.55,
+   "after": 52.95,
+   "ratio": 1.4894514767932492
+  },
+  "ricochet|atl-armement": {
+   "before": 35.55,
+   "after": 68.55,
+   "ratio": 1.9282700421940928
+  },
+  "ricochet|hero": {
+   "before": 35.55,
+   "after": 71.86,
+   "ratio": 2.021378340365682
+  },
+  "ricochet|skill-frappe": {
+   "before": 35.55,
+   "after": 704.51,
+   "ratio": 19.817440225035163
+  },
+  "ricochet|skill-midas": {
+   "before": 35.55,
+   "after": 34.68,
+   "ratio": 0.9755274261603376
+  },
+  "ricochet|skill-clone": {
+   "before": 35.55,
+   "after": 39,
+   "ratio": 1.0970464135021099
+  },
+  "ricochet|skill-cri": {
+   "before": 35.55,
+   "after": 35.24,
+   "ratio": 0.9912798874824192
+  },
+  "ricochet|tree-dmg": {
+   "before": 35.55,
+   "after": 39.63,
+   "ratio": 1.1147679324894517
+  },
+  "ricochet|tree-cad": {
+   "before": 35.55,
+   "after": 41.14,
+   "ratio": 1.1572433192686358
+  },
+  "ricochet|tree-crit": {
+   "before": 35.55,
+   "after": 37.65,
+   "ratio": 1.0590717299578059
+  },
+  "ricochet|relique": {
+   "before": 35.55,
+   "after": 69.8,
+   "ratio": 1.9634317862165964
+  },
+  "ricochet|carte-puissance": {
+   "before": 35.55,
+   "after": 51.46,
+   "ratio": 1.447538677918425
+  },
+  "ricochet|carte-cadence": {
+   "before": 35.55,
+   "after": 41.8,
+   "ratio": 1.1758087201125176
+  },
+  "ricochet|combo": {
+   "before": 35.55,
+   "after": 34.51,
+   "ratio": 0.9707454289732771
+  },
+  "ricochet|maitrise": {
+   "before": 25.63,
+   "after": 35.55,
+   "ratio": 1.3870464299648848
+  },
+  "traqueur|atl-canon": {
+   "before": 66.74,
+   "after": 477.22,
+   "ratio": 7.150434522025773
+  },
+  "traqueur|atl-cadence": {
+   "before": 66.74,
+   "after": 75.6,
+   "ratio": 1.1327539706323044
+  },
+  "traqueur|atl-armement": {
+   "before": 66.74,
+   "after": 111.64,
+   "ratio": 1.6727599640395567
+  },
+  "traqueur|hero": {
+   "before": 66.74,
+   "after": 144.82,
+   "ratio": 2.1699130955948456
+  },
+  "traqueur|skill-frappe": {
+   "before": 66.74,
+   "after": 1281.3,
+   "ratio": 19.198381780041956
+  },
+  "traqueur|skill-midas": {
+   "before": 66.74,
+   "after": 69.69,
+   "ratio": 1.0442013784836681
+  },
+  "traqueur|skill-clone": {
+   "before": 66.74,
+   "after": 85.47,
+   "ratio": 1.2806412945759664
+  },
+  "traqueur|skill-cri": {
+   "before": 66.74,
+   "after": 66.71,
+   "ratio": 0.9995504944560982
+  },
+  "traqueur|tree-dmg": {
+   "before": 66.74,
+   "after": 76.72,
+   "ratio": 1.1495355109379684
+  },
+  "traqueur|tree-cad": {
+   "before": 66.74,
+   "after": 68.61,
+   "ratio": 1.0280191789032065
+  },
+  "traqueur|tree-crit": {
+   "before": 66.74,
+   "after": 71.95,
+   "ratio": 1.0780641294575968
+  },
+  "traqueur|relique": {
+   "before": 66.74,
+   "after": 133.73,
+   "ratio": 2.0037458795325143
+  },
+  "traqueur|carte-puissance": {
+   "before": 66.74,
+   "after": 100.81,
+   "ratio": 1.51048846269104
+  },
+  "traqueur|carte-cadence": {
+   "before": 66.74,
+   "after": 68.33,
+   "ratio": 1.0238237938267907
+  },
+  "traqueur|combo": {
+   "before": 66.74,
+   "after": 67.92,
+   "ratio": 1.0176805513934672
+  },
+  "traqueur|maitrise": {
+   "before": 58.27,
+   "after": 66.74,
+   "ratio": 1.1453578170585206
+  },
+  "demolisseur|atl-canon": {
+   "before": 170.24,
+   "after": 1195.77,
+   "ratio": 7.024024906015037
+  },
+  "demolisseur|atl-cadence": {
+   "before": 170.24,
+   "after": 310.26,
+   "ratio": 1.822485902255639
+  },
+  "demolisseur|atl-armement": {
+   "before": 170.24,
+   "after": 208.57,
+   "ratio": 1.2251527255639096
+  },
+  "demolisseur|hero": {
+   "before": 170.24,
+   "after": 353.59,
+   "ratio": 2.0770089285714284
+  },
+  "demolisseur|skill-frappe": {
+   "before": 170.24,
+   "after": 1848.79,
+   "ratio": 10.859903665413533
+  },
+  "demolisseur|skill-midas": {
+   "before": 170.24,
+   "after": 172.35,
+   "ratio": 1.0123942669172932
+  },
+  "demolisseur|skill-clone": {
+   "before": 170.24,
+   "after": 185.91,
+   "ratio": 1.092046522556391
+  },
+  "demolisseur|skill-cri": {
+   "before": 170.24,
+   "after": 171.99,
+   "ratio": 1.010279605263158
+  },
+  "demolisseur|tree-dmg": {
+   "before": 170.24,
+   "after": 197.49,
+   "ratio": 1.1600681390977443
+  },
+  "demolisseur|tree-cad": {
+   "before": 170.24,
+   "after": 207.98,
+   "ratio": 1.2216870300751879
+  },
+  "demolisseur|tree-crit": {
+   "before": 170.24,
+   "after": 181.09,
+   "ratio": 1.063733552631579
+  },
+  "demolisseur|relique": {
+   "before": 170.24,
+   "after": 342.59,
+   "ratio": 2.012394266917293
+  },
+  "demolisseur|carte-puissance": {
+   "before": 170.24,
+   "after": 258.82,
+   "ratio": 1.5203242481203005
+  },
+  "demolisseur|carte-cadence": {
+   "before": 170.24,
+   "after": 241.51,
+   "ratio": 1.4186442669172932
+  },
+  "demolisseur|combo": {
+   "before": 170.24,
+   "after": 171.07,
+   "ratio": 1.004875469924812
+  },
+  "demolisseur|maitrise": {
+   "before": 63.95,
+   "after": 170.24,
+   "ratio": 2.6620797498045348
+  },
+  "belier|atl-canon": {
+   "before": 474.49,
+   "after": 3344.86,
+   "ratio": 7.049379333600287
+  },
+  "belier|atl-cadence": {
+   "before": 474.49,
+   "after": 692.59,
+   "ratio": 1.4596514152036923
+  },
+  "belier|atl-armement": {
+   "before": 474.49,
+   "after": 504.79,
+   "ratio": 1.0638580370503066
+  },
+  "belier|hero": {
+   "before": 474.49,
+   "after": 971.96,
+   "ratio": 2.0484309469114206
+  },
+  "belier|skill-frappe": {
+   "before": 474.49,
+   "after": 6222.59,
+   "ratio": 13.11427005837847
+  },
+  "belier|skill-midas": {
+   "before": 474.49,
+   "after": 483.86,
+   "ratio": 1.0197475183881641
+  },
+  "belier|skill-clone": {
+   "before": 474.49,
+   "after": 527.01,
+   "ratio": 1.1106872642205314
+  },
+  "belier|skill-cri": {
+   "before": 474.49,
+   "after": 482.45,
+   "ratio": 1.0167759067630509
+  },
+  "belier|tree-dmg": {
+   "before": 474.49,
+   "after": 539.19,
+   "ratio": 1.1363569305991696
+  },
+  "belier|tree-cad": {
+   "before": 474.49,
+   "after": 570.94,
+   "ratio": 1.2032708803135999
+  },
+  "belier|tree-crit": {
+   "before": 474.49,
+   "after": 498.57,
+   "ratio": 1.0507492254842041
+  },
+  "belier|relique": {
+   "before": 474.49,
+   "after": 925.44,
+   "ratio": 1.950388838542435
+  },
+  "belier|carte-puissance": {
+   "before": 474.49,
+   "after": 702.92,
+   "ratio": 1.4814221585281038
+  },
+  "belier|carte-cadence": {
+   "before": 474.49,
+   "after": 562.18,
+   "ratio": 1.1848089527703427
+  },
+  "belier|combo": {
+   "before": 474.49,
+   "after": 473.48,
+   "ratio": 0.9978713987649898
+  },
+  "belier|maitrise": {
+   "before": 401.23,
+   "after": 474.49,
+   "ratio": 1.1825885402387657
+  },
+  "essaim|atl-canon": {
+   "before": 87.69,
+   "after": 603.07,
+   "ratio": 6.877295016535523
+  },
+  "essaim|atl-cadence": {
+   "before": 87.69,
+   "after": 173.85,
+   "ratio": 1.9825521724255901
+  },
+  "essaim|atl-armement": {
+   "before": 87.69,
+   "after": 121.64,
+   "ratio": 1.387159311209944
+  },
+  "essaim|hero": {
+   "before": 87.69,
+   "after": 182.21,
+   "ratio": 2.0778880145968754
+  },
+  "essaim|skill-frappe": {
+   "before": 87.69,
+   "after": 1368.89,
+   "ratio": 15.610559927015625
+  },
+  "essaim|skill-midas": {
+   "before": 87.69,
+   "after": 86.84,
+   "ratio": 0.9903067624586612
+  },
+  "essaim|skill-clone": {
+   "before": 87.69,
+   "after": 96.74,
+   "ratio": 1.1032044702930779
+  },
+  "essaim|skill-cri": {
+   "before": 87.69,
+   "after": 87.28,
+   "ratio": 0.9953244383624131
+  },
+  "essaim|tree-dmg": {
+   "before": 87.69,
+   "after": 100.71,
+   "ratio": 1.148477591515566
+  },
+  "essaim|tree-cad": {
+   "before": 87.69,
+   "after": 103.58,
+   "ratio": 1.1812065229786748
+  },
+  "essaim|tree-crit": {
+   "before": 87.69,
+   "after": 94.48,
+   "ratio": 1.077431862241989
+  },
+  "essaim|relique": {
+   "before": 87.69,
+   "after": 175.22,
+   "ratio": 1.998175390580454
+  },
+  "essaim|carte-puissance": {
+   "before": 87.69,
+   "after": 132.72,
+   "ratio": 1.5135135135135136
+  },
+  "essaim|carte-cadence": {
+   "before": 87.69,
+   "after": 130.88,
+   "ratio": 1.492530505188733
+  },
+  "essaim|combo": {
+   "before": 87.69,
+   "after": 86.47,
+   "ratio": 0.9860873531759607
+  },
+  "essaim|maitrise": {
+   "before": 89.04,
+   "after": 87.69,
+   "ratio": 0.9848382749326144
+  }
+ }
+}

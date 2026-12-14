@@ -1,0 +1,13 @@
+{
+ "port": 8080,
+ "date": "2026-12-09T19:35:00.000Z",
+ "note": "BANC DPS X14c2 (tools/ship-dps.cjs) — moyennes du DPS réel (anneau 20 s) échantillonné à 1 Hz par vague. Plafond du brief : 600 s par vaisseau — les vagues 20/30 restent vides SAUF chez le Démolisseur (AVANT : 12567,3 à la vague 20). Rows = la table APRÈS (v0.23.2, valeurs VAISSEAUX d'origine). AVANT (v0.23.1) : fleche 1231,7 · traqueur 1592,2 (×1,29) · ricochet 1108,8 (×0,90) · belier 8467,0 (×6,87 — run arte-farm/aura) · essaim 2806,4 (×2,28) · demolisseur 5588,8 @w10 (×4,54) + 12567,3 @w20. TUNING (règle du brief : V.dmg seul, ≤2 essais) — ESSAIM : 0,75→×2,26/×2,28 (deux passes) · 0,33→×2,48 · 0,5→×6,17 : bouton SATURÉ (la variance boss/farm de la vague 10 domine), STOP, 0,75 gardé. DÉMOLISSEUR : 1,5→×2,80/×4,54 (deux passes) · 0,54→rythme effondré (vague 5, aucune mesure) · 1,0→×16,8 (lecture unique, farm), STOP, 1,5 gardé.",
+ "rows": [
+  { "ship": "fleche", "dps": { "10": 1472.7, "20": null, "30": null }, "n": { "10": 36, "20": 0, "30": 0 }, "secs": 600, "wave": 19, "errs": 0 },
+  { "ship": "traqueur", "dps": { "10": 1769.3, "20": null, "30": null }, "n": { "10": 33, "20": 0, "30": 0 }, "secs": 600, "wave": 18, "errs": 0 },
+  { "ship": "ricochet", "dps": { "10": 1172.6, "20": null, "30": null }, "n": { "10": 48, "20": 0, "30": 0 }, "secs": 600, "wave": 16, "errs": 0 },
+  { "ship": "belier", "dps": { "10": 1696.9, "20": null, "30": null }, "n": { "10": 70, "20": 0, "30": 0 }, "secs": 601, "wave": 14, "errs": 0 },
+  { "ship": "essaim", "dps": { "10": 3324.8, "20": null, "30": null }, "n": { "10": 45, "20": 0, "30": 0 }, "secs": 600, "wave": 16, "errs": 0 },
+  { "ship": "demolisseur", "dps": { "10": 4122.1, "20": null, "30": null }, "n": { "10": 259, "20": 0, "30": 0 }, "secs": 601, "wave": 12, "errs": 0 }
+ ]
+}

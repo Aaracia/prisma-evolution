@@ -1,0 +1,233 @@
+{
+ "note": "STAND X16d — les 12 évolutions de projectiles vs leur REMPLACANT (build moyen, base docs/stand-x14d.json régénérée). Bande : ×0,9…×1,4.",
+ "evolutions": {
+  "laser": {
+   "evo": "laser",
+   "ship": "fleche",
+   "rows": {
+    "single": {
+     "evo": 99.66,
+     "base": 77.46,
+     "ratio": 1.287,
+     "ok": true
+    },
+    "form": {
+     "evo": 99.66,
+     "base": 77.1,
+     "ratio": 1.293,
+     "ok": true
+    }
+   },
+   "ok": true
+  },
+  "aiguilles": {
+   "evo": "aiguilles",
+   "ship": "fleche",
+   "rows": {
+    "single": {
+     "evo": 82.7,
+     "base": 77.46,
+     "ratio": 1.068,
+     "ok": true
+    },
+    "form": {
+     "evo": 107.82,
+     "base": 77.1,
+     "ratio": 1.398,
+     "ok": true
+    }
+   },
+   "ok": true
+  },
+  "nuage": {
+   "evo": "nuage",
+   "ship": "traqueur",
+   "rows": {
+    "single": {
+     "evo": 35.2,
+     "base": 33.78,
+     "ratio": 1.042,
+     "ok": true
+    },
+    "form": {
+     "evo": 101.45,
+     "base": 106.46,
+     "ratio": 0.953,
+     "ok": true
+    }
+   },
+   "ok": true
+  },
+  "misis": {
+   "evo": "misis",
+   "ship": "traqueur",
+   "rows": {
+    "single": {
+     "evo": 38.33,
+     "base": 33.78,
+     "ratio": 1.135,
+     "ok": true
+    },
+    "form": {
+     "evo": 142.73,
+     "base": 106.46,
+     "ratio": 1.341,
+     "ok": true
+    }
+   },
+   "ok": true
+  },
+  "eclairs": {
+   "evo": "eclairs",
+   "ship": "ricochet",
+   "rows": {
+    "single": {
+     "evo": 36.21,
+     "base": 35.27,
+     "ratio": 1.027,
+     "ok": true
+    },
+    "form": {
+     "evo": 134.3,
+     "base": 115.02,
+     "ratio": 1.168,
+     "ok": true
+    }
+   },
+   "ok": true
+  },
+  "glace": {
+   "evo": "glace",
+   "ship": "ricochet",
+   "rows": {
+    "single": {
+     "evo": 34.44,
+     "base": 35.27,
+     "ratio": 0.976,
+     "ok": true
+    },
+    "form": {
+     "evo": 114.15,
+     "base": 115.02,
+     "ratio": 0.992,
+     "ok": true
+    }
+   },
+   "ok": true
+  },
+  "flammes": {
+   "evo": "flammes",
+   "ship": "belier",
+   "rows": {
+    "single": {
+     "evo": 86.33,
+     "base": 78.01,
+     "ratio": 1.107,
+     "ok": true
+    },
+    "form": {
+     "evo": 109.98,
+     "base": 85.3,
+     "ratio": 1.289,
+     "ok": true
+    }
+   },
+   "ok": true
+  },
+  "ondeb": {
+   "evo": "ondeb",
+   "ship": "belier",
+   "rows": {
+    "single": {
+     "evo": 84.8,
+     "base": 78.01,
+     "ratio": 1.087,
+     "ok": true
+    },
+    "form": {
+     "evo": 107.42,
+     "base": 85.3,
+     "ratio": 1.259,
+     "ok": true
+    }
+   },
+   "ok": true
+  },
+  "dronel": {
+   "evo": "dronel",
+   "ship": "essaim",
+   "rows": {
+    "single": {
+     "evo": 92.44,
+     "base": 86.84,
+     "ratio": 1.064,
+     "ok": true
+    },
+    "form": {
+     "evo": 104.75,
+     "base": 87.41,
+     "ratio": 1.198,
+     "ok": true
+    }
+   },
+   "ok": true
+  },
+  "drono": {
+   "evo": "drono",
+   "ship": "essaim",
+   "rows": {
+    "single": {
+     "evo": 120.1,
+     "base": 86.84,
+     "ratio": 1.383,
+     "ok": true
+    },
+    "form": {
+     "evo": 107.9,
+     "base": 87.41,
+     "ratio": 1.234,
+     "ok": true
+    }
+   },
+   "ok": true
+  },
+  "onded": {
+   "evo": "onded",
+   "ship": "demolisseur",
+   "rows": {
+    "single": {
+     "evo": 178.2,
+     "base": 162.8,
+     "ratio": 1.095,
+     "ok": true
+    },
+    "form": {
+     "evo": 219.69,
+     "base": 235.23,
+     "ratio": 0.934,
+     "ok": true
+    }
+   },
+   "ok": true
+  },
+  "cryo": {
+   "evo": "cryo",
+   "ship": "demolisseur",
+   "rows": {
+    "single": {
+     "evo": 201.61,
+     "base": 162.8,
+     "ratio": 1.238,
+     "ok": true
+    },
+    "form": {
+     "evo": 293.68,
+     "base": 235.23,
+     "ratio": 1.248,
+     "ok": true
+    }
+   },
+   "ok": true
+  }
+ }
+}

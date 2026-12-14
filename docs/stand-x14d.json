@@ -1,0 +1,29 @@
+{
+ "note": "STAND DE TIR X14d (tools/stand.cjs) — DPS sur 20 s, mannequins à PV infinis, builds nu/moyen. bandes : single ±25 %, form ±40 % de la Flèche.",
+ "ships": {
+  "fleche|nu|single": 29.03,
+  "fleche|nu|form": 29.57,
+  "fleche|moyen|single": 77.93,
+  "fleche|moyen|form": 101.73,
+  "traqueur|nu|single": 74.69,
+  "traqueur|nu|form": 73.41,
+  "traqueur|moyen|single": 68.53,
+  "traqueur|moyen|form": 278.48,
+  "ricochet|nu|single": 13.11,
+  "ricochet|nu|form": 34.71,
+  "ricochet|moyen|single": 35.59,
+  "ricochet|moyen|form": 115.39,
+  "belier|nu|single": 145.01,
+  "belier|nu|form": 181.82,
+  "belier|moyen|single": 472.81,
+  "belier|moyen|form": 626.67,
+  "essaim|nu|single": 24.6,
+  "essaim|nu|form": 25.35,
+  "essaim|moyen|single": 86.68,
+  "essaim|moyen|form": 116.16,
+  "demolisseur|nu|single": 70.4,
+  "demolisseur|nu|form": 94.8,
+  "demolisseur|moyen|single": 172.01,
+  "demolisseur|moyen|form": 237.16
+ }
+}

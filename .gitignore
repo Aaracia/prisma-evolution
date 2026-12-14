@@ -1,0 +1,45 @@
+# Dépendances
+node_modules/
+
+# Système / éditeurs
+.DS_Store
+.serena/
+__pycache__/
+*.pyc
+
+# Journaux
+*.log
+.server.log
+
+# Blender : sauvegardes automatiques
+*.blend1
+*.blend2
+
+# Rendus générés (régénérables depuis da-3d/src)
+da-3d/renders/hd/
+**/_tmp/
+**/_crea/
+
+# Captures d'écran de revue (volumineuses, régénérables)
+da-revue/captures-*/
+
+# Dossier parasite
+$P/
+
+# Secrets (au cas où)
+.env
+.env.*
+*.pem
+*.key
+CREDENTIALS*
+
+# — Repo épuré (prisma-evolution) —
+# Fichiers Blender sources : régénérables depuis da-3d/src/*.py
+*.blend
+# Tous les rendus 3D (régénérables)
+da-3d/renders/
+# Revue DA : on ne versionne QUE les concepts, pas les captures/lots lourds
+da-revue/*
+!da-revue/concept-hydre-3d/
+# Exports audio de référence (régénérables)
+docs/*.wav
