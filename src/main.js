@@ -72,6 +72,8 @@ const PW_ROMAN = ['I', 'II', 'III', 'IV'];                   // UI4 : les palier
 const hudSectorEl = document.querySelector('#hud-sector');   // U1 : le NOM du secteur, sous la vague
 const hudSautHintEl = document.querySelector('#hud-saut-hint'); // SAUT2a : le rappel « saut obligatoire à la vague 60 » (vagues 40-59)
 const hudLives = document.querySelector('#hud-lives');       // U1 : les vies en SILHOUETTES de vaisseau
+const boxPv = document.querySelector('#box-pv');             // ?pdv : la boîte PV (à côté des vies, DA d'ère)
+const hudPvFill = document.querySelector('#hud-pv-fill');    // ?pdv : le remplissage de la barre
 // X10d : score/record/streak ont QUITTÉ le HUD — ils vivent dans la PAUSE et
 // l'écran de fin. O1 : l'OR ● a suivi — le HUD ne garde que vague · vies · combo.
 const overlay = document.querySelector('#overlay');
@@ -1528,49 +1530,16 @@ function pvTick(wdt) {
   if (pvHitDelay > 0) { pvHitDelay -= wdt; return; }
   if (shipHp < shipHpMax) shipHp = Math.min(shipHpMax, shipHp + PDV_REGEN * wdt);
 }
-function pvRRect(ctx, x, y, w, h, r) {
-  r = Math.min(r, w / 2, h / 2);
-  ctx.beginPath();
-  ctx.moveTo(x + r, y);
-  ctx.arcTo(x + w, y, x + w, y + h, r);
-  ctx.arcTo(x + w, y + h, x, y + h, r);
-  ctx.arcTo(x, y + h, x, y, r);
-  ctx.arcTo(x, y, x + w, y, r);
-  ctx.closePath();
-}
-function drawPvBar(ctx) {
-  if (!PDV || shipHpMax <= 0) return;
-  const f = Math.max(0, shipHp) / shipHpMax;
-  // ——— BOÎTE façon POKÉMON (bas-centre) : crème + bord sombre, « PV » doré,
-  // barre verte→jaune→rouge, chiffres PV courant/max.
-  const bw = 216, bh = 44, bx = Math.round((W - bw) / 2), by = H - 66;
-  ctx.save();
-  ctx.textBaseline = 'middle';
-  // boîte
-  pvRRect(ctx, bx, by, bw, bh, 9);
-  ctx.fillStyle = '#eee7d2'; ctx.fill();
-  ctx.lineWidth = 3; ctx.strokeStyle = '#30303e'; ctx.stroke();
-  ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(255,255,255,0.6)';
-  pvRRect(ctx, bx + 2.5, by + 2.5, bw - 5, bh - 5, 7); ctx.stroke(); // liseré clair intérieur
-  // label « PV » doré
-  ctx.textAlign = 'left'; ctx.font = 'italic 900 16px Georgia, "Times New Roman", serif';
-  ctx.fillStyle = '#e6a400'; ctx.fillText('PV', bx + 13, by + 15);
-  ctx.lineWidth = 0.8; ctx.strokeStyle = '#8a5a00'; ctx.strokeText('PV', bx + 13, by + 15);
-  // piste de la barre (sombre arrondie)
-  const tx = bx + 44, ty = by + 8, tw = bw - 60, th = 10;
-  pvRRect(ctx, tx - 2.5, ty - 2.5, tw + 5, th + 5, 6); ctx.fillStyle = '#2b2b36'; ctx.fill();
-  // remplissage couleur (vert / jaune / rouge)
-  const col = f > 0.5 ? '#58d06a' : (f > 0.2 ? '#f2c21a' : '#e2402f');
-  const fw = Math.max(2, Math.round(tw * f));
-  pvRRect(ctx, tx, ty, fw, th, 4); ctx.fillStyle = col; ctx.fill();
-  // reflet clair en haut de la barre
-  pvRRect(ctx, tx, ty + 1, fw, Math.max(2, th * 0.42), 3); ctx.fillStyle = 'rgba(255,255,255,0.4)'; ctx.fill();
-  // chiffres PV courant/max
-  ctx.textAlign = 'right'; ctx.font = '700 13px "Courier New", monospace'; ctx.fillStyle = '#2b2b36';
-  ctx.fillText(Math.ceil(Math.max(0, shipHp)) + '/' + shipHpMax, bx + bw - 13, by + 32);
-  // flash blanc au coup
-  if (pvFlashT > 0) { ctx.globalAlpha = 0.5 * (pvFlashT / 0.25); pvRRect(ctx, tx, ty, tw, th, 4); ctx.fillStyle = '#fff'; ctx.fill(); }
-  ctx.restore();
+// ?pdv — LA BARRE DE PV EST EN DOM (#box-pv, à côté des vies), stylée par les
+// tokens d'ère (style.css) → même DA que le jeu, ÉVOLUTIVE avec l'ère.
+// updatePvHud() pose la largeur et la classe de couleur AU CHANGEMENT SEUL.
+function updatePvHud() {
+  if (!PDV || !hudPvFill || shipHpMax <= 0) return;
+  const f = Math.max(0, Math.min(1, shipHp / shipHpMax));
+  const pct = Math.round(f * 100);
+  if (verCache.pv !== pct) { verCache.pv = pct; hudPvFill.style.width = pct + '%'; }
+  const cls = f > 0.5 ? '' : (f > 0.2 ? 'mid' : 'low');
+  if (verCache.pvc !== cls) { verCache.pvc = cls; boxPv.classList.toggle('pv-mid', cls === 'mid'); boxPv.classList.toggle('pv-low', cls === 'low'); }
 }
 let runLifeMax = 0; // U2 §b : le PLUS HAUT de vies atteint dans la run — les
                     // silhouettes éteintes de la COQUE se comptent sur CELUI-CI
@@ -6505,7 +6474,7 @@ function startOrRestart() {
 
   const lifeCap = runSpe === 'forteresse' ? MAX_LIVES + 2 : runSpe === 'kamikaze' ? MAX_LIVES + 3 : MAX_LIVES; // ARB7 FORTERESSE (+2) / KAMIKAZE (+3) : LEUR plafond SUIT la spécialité
   lives = Math.max(1, Math.min(lifeCap, ship.livesAtStart + m.lives + (v.lives ?? 0) + (fxNav.vieB ?? 0) - (RUN_HEAT.verre ? 1 : 0))); // COQUE + ORBE/VORTEX − VERRE + ARB1 (la VIE bonus de l'arbre — jamais 0)
-  if (PDV) { shipHpMax = PDV_BY_HULL[ship.hull] ?? 8; shipHp = shipHpMax; pvHitDelay = 0; pvFlashT = 0; } // ?pdv : la barre de PV naît pleine, profil par coque
+  if (PDV) { shipHpMax = PDV_BY_HULL[ship.hull] ?? 8; shipHp = shipHpMax; pvHitDelay = 0; pvFlashT = 0; if (boxPv) boxPv.classList.remove('hidden'); } // ?pdv : la barre de PV naît pleine, profil par coque
   if (ESSAI_KIND) { lifeCapB += 4; lives = Math.max(lives, MAX_LIVES + lifeCapB); essaiT = 0; } // ESS1 : confort d'essai — 9 vies AU DÉPART (le plafond des +1 VIE suit)
   pauseHeatEl.textContent = heatPts > 0 ? `🔥 ${heatPts}` : ''; // X15a : la chaleur vit DANS LA PAUSE
   pauseHeatEl.classList.toggle('off', heatPts === 0);
@@ -10403,6 +10372,7 @@ function syncHud() {
       h += i < ship.boucliers ? '<i class="hs on">⬢</i>' : '<i class="hs">⬡</i>';
     hudLives.innerHTML = h;
   }
+  if (PDV) updatePvHud(); // ?pdv : la barre de PV suit les PV (largeur + couleur), DA d'ère
 
   // O1 — la case OR du HUD est MORTE (l'économie n'existe plus).
 
@@ -14992,7 +14962,6 @@ function draw() {
   drawOrbeRings(ctx); // X13a : l'anneau rouge qui se resserre SUR le tireur qui va tirer
   drawBomTarget(ctx); // X16g : la cible de l'artillerie — SOUS le vaisseau (il la porte)
   ship.draw(ctx);
-  if (PDV) drawPvBar(ctx); // ?pdv : la barre de PV / bouclier (HUD) — chaque frame, au-dessus du vaisseau
   // ——— SAUT2b VAISSEAU JUMEAU (JUM1) : le DOUBLE en MIROIR HORIZONTAL (x' = W − x,
   // repère retourné — la technique DE LA zone PRISME MIROIR) qui REJOUÉ LE VRAI
   // RENDU DU VAISSEAU à alpha 0,75 + halo '#9ff0ff' : il SE VOIT enfin. Il ne prend

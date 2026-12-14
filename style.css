@@ -2222,6 +2222,16 @@ body:not([data-state="playing"]):not([data-state="upgrade"]):not([data-state="dr
 .hud-ships .hs { font-style: normal; font-size: 15px; margin-left: 2px; letter-spacing: 0; color: var(--mut); }
 .hud-ships .hs.on { color: var(--acc); }
 
+/* ?pdv — LA BARRE DE PV : même DA que le HUD (tokens d'ère --acc/--acc2),
+   donc ÉVOLUTIVE avec l'ère. Vire à l'ambre puis au rouge quand ça descend. */
+#box-pv .pv-bar { display: block; width: 96px; height: 9px; margin-top: 4px; border-radius: 6px;
+  background: rgba(255,255,255,.10); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); overflow: hidden; }
+#box-pv .pv-bar > b { display: block; height: 100%; width: 100%; border-radius: 6px;
+  background: linear-gradient(90deg, var(--acc), var(--acc2)); box-shadow: 0 0 8px var(--acc);
+  transition: width .18s ease, background .25s ease; }
+#box-pv.pv-mid .pv-bar > b { background: linear-gradient(90deg, #f2b21a, #ffd24a); box-shadow: 0 0 8px #f2b21a; }
+#box-pv.pv-low .pv-bar > b { background: linear-gradient(90deg, #ff4d4d, #ff7a5a); box-shadow: 0 0 9px #ff5a5a; }
+
 /* JAUGE DU POUVOIR : 4 cases qui s'allument (main.js pose .on case par
    quart de raidCharge) ; pleine → la zone passe en PRÊT et CLIGNOTE doucement
    (UNE opacity — l'animation continue la moins chère qui soit). */
