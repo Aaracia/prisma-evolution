@@ -1516,7 +1516,7 @@ let lives = 3; // écrasé au lancement par ship.livesAtStart (voir startOrResta
 // suivant coûte UNE VIE (et la barre se refait) ; le GRAZE et le temps la
 // rechargent. Profil par coque. Le BAS (onLand) reste une perte de vie directe.
 // RIEN ne change hors ?pdv.
-const PDV = QS.has('pdv');
+const PDV = true; // BARRE DE PV : désormais LE JEU DE BASE (plus de flag ?pdv) — les projectiles mordent les PV, 0 PV = −1 vie
 const PDV_BY_HULL = { fleche: 6, ricochet: 9, belier: 13 }; // Éclair fragile · Orbiteur moyen · Braseur tank
 const PDV_REGEN = 0.25;         // PV/s régénérés hors danger — LENT (le mode dur ne se soigne pas en plein combat)
 const PDV_REGEN_DELAY = 4.5;    // s sans coup avant que la regen reparte (fenêtre de sécurité longue)
