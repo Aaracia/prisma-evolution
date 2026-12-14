@@ -1528,21 +1528,48 @@ function pvTick(wdt) {
   if (pvHitDelay > 0) { pvHitDelay -= wdt; return; }
   if (shipHp < shipHpMax) shipHp = Math.min(shipHpMax, shipHp + PDV_REGEN * wdt);
 }
+function pvRRect(ctx, x, y, w, h, r) {
+  r = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
 function drawPvBar(ctx) {
   if (!PDV || shipHpMax <= 0) return;
-  // GRANDE barre FIXE, bas-centre de l'écran — bien visible (au-dessus de la rangée HUD)
-  const w = 190, h = 13, x = Math.round((W - w) / 2), y = H - 46;
   const f = Math.max(0, shipHp) / shipHpMax;
-  const col = f > 0.5 ? '#3ad29f' : (f > 0.25 ? '#ffd166' : '#ff5a5a');
+  // ——— BOÎTE façon POKÉMON (bas-centre) : crème + bord sombre, « PV » doré,
+  // barre verte→jaune→rouge, chiffres PV courant/max.
+  const bw = 216, bh = 44, bx = Math.round((W - bw) / 2), by = H - 66;
   ctx.save();
-  ctx.globalAlpha = 1;
-  ctx.fillStyle = 'rgba(6,10,16,0.88)'; ctx.fillRect(x - 3, y - 3, w + 6, h + 6);
-  ctx.shadowColor = col; ctx.shadowBlur = 10; ctx.fillStyle = col;
-  ctx.fillRect(x, y, Math.max(0, Math.round(w * f)), h); ctx.shadowBlur = 0;
-  ctx.strokeStyle = 'rgba(255,255,255,0.4)'; ctx.lineWidth = 1; ctx.strokeRect(x + 0.5, y + 0.5, w, h);
-  ctx.fillStyle = '#dff'; ctx.font = 'bold 10px system-ui, sans-serif'; ctx.textAlign = 'center';
-  ctx.fillText('PV  ' + Math.ceil(Math.max(0, shipHp)) + ' / ' + shipHpMax, x + w / 2, y - 5);
-  if (pvFlashT > 0) { ctx.globalAlpha = 0.6 * (pvFlashT / 0.25); ctx.fillStyle = '#fff'; ctx.fillRect(x, y, w, h); }
+  ctx.textBaseline = 'middle';
+  // boîte
+  pvRRect(ctx, bx, by, bw, bh, 9);
+  ctx.fillStyle = '#eee7d2'; ctx.fill();
+  ctx.lineWidth = 3; ctx.strokeStyle = '#30303e'; ctx.stroke();
+  ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(255,255,255,0.6)';
+  pvRRect(ctx, bx + 2.5, by + 2.5, bw - 5, bh - 5, 7); ctx.stroke(); // liseré clair intérieur
+  // label « PV » doré
+  ctx.textAlign = 'left'; ctx.font = 'italic 900 16px Georgia, "Times New Roman", serif';
+  ctx.fillStyle = '#e6a400'; ctx.fillText('PV', bx + 13, by + 15);
+  ctx.lineWidth = 0.8; ctx.strokeStyle = '#8a5a00'; ctx.strokeText('PV', bx + 13, by + 15);
+  // piste de la barre (sombre arrondie)
+  const tx = bx + 44, ty = by + 8, tw = bw - 60, th = 10;
+  pvRRect(ctx, tx - 2.5, ty - 2.5, tw + 5, th + 5, 6); ctx.fillStyle = '#2b2b36'; ctx.fill();
+  // remplissage couleur (vert / jaune / rouge)
+  const col = f > 0.5 ? '#58d06a' : (f > 0.2 ? '#f2c21a' : '#e2402f');
+  const fw = Math.max(2, Math.round(tw * f));
+  pvRRect(ctx, tx, ty, fw, th, 4); ctx.fillStyle = col; ctx.fill();
+  // reflet clair en haut de la barre
+  pvRRect(ctx, tx, ty + 1, fw, Math.max(2, th * 0.42), 3); ctx.fillStyle = 'rgba(255,255,255,0.4)'; ctx.fill();
+  // chiffres PV courant/max
+  ctx.textAlign = 'right'; ctx.font = '700 13px "Courier New", monospace'; ctx.fillStyle = '#2b2b36';
+  ctx.fillText(Math.ceil(Math.max(0, shipHp)) + '/' + shipHpMax, bx + bw - 13, by + 32);
+  // flash blanc au coup
+  if (pvFlashT > 0) { ctx.globalAlpha = 0.5 * (pvFlashT / 0.25); pvRRect(ctx, tx, ty, tw, th, 4); ctx.fillStyle = '#fff'; ctx.fill(); }
   ctx.restore();
 }
 let runLifeMax = 0; // U2 §b : le PLUS HAUT de vies atteint dans la run — les
