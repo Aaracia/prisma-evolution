@@ -43,3 +43,6 @@ da-revue/*
 !da-revue/concept-hydre-3d/
 # Exports audio de référence (régénérables)
 docs/*.wav
+
+# Base de données runtime (données joueurs, régénérée par server.py)
+data/*.db

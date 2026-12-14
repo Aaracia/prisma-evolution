@@ -10,7 +10,7 @@ from bpy_extras.object_utils import world_to_camera_view
 
 HERE=os.path.dirname(os.path.abspath(__file__))
 OUT=os.path.abspath(os.path.join(HERE,"..","renders","hd")); os.makedirs(OUT,exist_ok=True)
-IMG="/Users/melty/Documents/projet_dev/geo-swarm-jeu/da-revue/concept-hydre-3d/hydre-ensemble-3tetes.png"
+IMG=os.path.join(HERE,"..","..","da-revue","concept-hydre-3d","hydre-ensemble-3tetes.png")
 
 # ---- scene neuve ----
 bpy.ops.wm.read_factory_settings(use_empty=True)

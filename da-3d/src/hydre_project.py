@@ -11,7 +11,7 @@ from bpy_extras.object_utils import world_to_camera_view
 HERE=os.path.dirname(__file__)
 BLEND=os.path.join(HERE,"hydre_head_hd2.blend")
 OUT=os.path.abspath(os.path.join(HERE,"..","renders","hd")); TMP=os.path.join(OUT,"_proj"); os.makedirs(TMP,exist_ok=True)
-IMG="/Users/melty/Documents/projet_dev/geo-swarm-jeu/da-revue/concept-hydre-3d/hydre-tete-variante-B.png"
+IMG=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","..","da-revue","concept-hydre-3d","hydre-tete-variante-B.png")
 bpy.ops.wm.open_mainfile(filepath=BLEND)
 scene=bpy.context.scene
 # aspect ~ image B (1024x1536 => 2:3)
