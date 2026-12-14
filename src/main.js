@@ -1518,14 +1518,21 @@ let lives = 3; // écrasé au lancement par ship.livesAtStart (voir startOrResta
 // RIEN ne change hors ?pdv.
 const PDV = QS.has('pdv');
 const PDV_BY_HULL = { fleche: 6, ricochet: 9, belier: 13 }; // Éclair fragile · Orbiteur moyen · Braseur tank
-const PDV_REGEN = 0.9;          // PV/s régénérés hors danger
-const PDV_REGEN_DELAY = 2.5;    // s sans coup avant que la regen reparte
-const PDV_GRAZE_HEAL = 0.5;     // PV rendus par frôlement (l'esquive nourrit la barre)
+const PDV_REGEN = 0.25;         // PV/s régénérés hors danger — LENT (le mode dur ne se soigne pas en plein combat)
+const PDV_REGEN_DELAY = 4.5;    // s sans coup avant que la regen reparte (fenêtre de sécurité longue)
+const PDV_GRAZE_HEAL = 0.08;    // PV rendus par frôlement — quasi nul (frôler n'est plus un soin)
+const PDV_MIRROR_CAP = DEFLECT.MIR_T; // ?pdv : le MIROIR ne s'empile plus — UNE fenêtre (8 s)
+const PDV_MIRROR_CD = 8;        // ?pdv : cooldown après la fenêtre MIROIR → renvoi ≤ 50 % du temps, fini l'immunité permanente
 let shipHp = 0, shipHpMax = 0, pvHitDelay = 0, pvFlashT = 0;
+let pvMirrorCd = 0, pvMirrorPrev = 0; // ?pdv : cooldown du MIROIR + suivi de la fenêtre pour le déclencher
 function pdvDmgOf(b) { const s = ((b && b.w) || 8) + ((b && b.h) || 8); return s >= 32 ? 3 : (s >= 22 ? 2 : 1); }
 function pvTick(wdt) {
   if (!PDV) return;
-  if (typeof window !== 'undefined') window.__pv = { hp: +shipHp.toFixed(2), max: shipHpMax, lives }; // ?pdv : sonde de réglage
+  if (typeof window !== 'undefined') window.__pv = { hp: +shipHp.toFixed(2), max: shipHpMax, lives, mir: +ship.mirror.toFixed(1), mcd: +pvMirrorCd.toFixed(1) }; // ?pdv : sonde de réglage
+  // ?pdv — COOLDOWN DU MIROIR : la fenêtre finie (mirror passe sous 0), on verrouille PDV_MIRROR_CD s
+  if (pvMirrorPrev > 0 && ship.mirror <= 0) pvMirrorCd = PDV_MIRROR_CD;
+  pvMirrorPrev = ship.mirror;
+  if (pvMirrorCd > 0) pvMirrorCd = Math.max(0, pvMirrorCd - wdt);
   if (pvFlashT > 0) pvFlashT -= wdt;
   if (pvHitDelay > 0) { pvHitDelay -= wdt; return; }
   if (shipHp < shipHpMax) shipHp = Math.min(shipHpMax, shipHp + PDV_REGEN * wdt);
@@ -9920,6 +9927,16 @@ function applyPowerType(type, px = 0, py = 0) {
   // Boosts temporaires : des minuteries côté vaisseau, pas des armes. Un
   // re-ramassage AJOUTE sa durée (plafonnée) : on peut vraiment s'empiffrer.
   if (type === 'mirror') { // DÉFENSE → son cristallin (S3.6)
+    if (PDV) { // ?pdv — PAS D'EMPILEMENT : actif ou en recharge, la capsule donne +1 PV au lieu d'un renvoi permanent
+      if (ship.mirror > 0 || pvMirrorCd > 0) {
+        if (shipHp < shipHpMax) shipHp = Math.min(shipHpMax, shipHp + 1);
+        spawnPickLabel('MIROIR — RECHARGE', POWERUPS.mirror.color, px, py - 26); play('pickGlass');
+        return;
+      }
+      ship.mirror = PDV_MIRROR_CAP; // UNE fenêtre de 8 s, puis cooldown (pvTick)
+      spawnPickLabel(meta.label, meta.color, px, py - 26); play('pickGlass');
+      return;
+    }
     play('pickGlass');
     spawnPickLabel(meta.label, meta.color, px, py - 26);
     ship.mirror = Math.min(BOOST_CAPS.mirror, ship.mirror + DEFLECT.MIR_T); return; // X10a : renvoi TOTAL (8 s par capsule, cumulables)
