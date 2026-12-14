@@ -1530,14 +1530,18 @@ function pvTick(wdt) {
 }
 function drawPvBar(ctx) {
   if (!PDV || shipHpMax <= 0) return;
-  const w = 54, h = 6, x = Math.round(ship.x - w / 2), y = Math.round(ship.y - 44); // FLOTTE au-dessus de la coque
+  // GRANDE barre FIXE, bas-centre de l'écran — bien visible (au-dessus de la rangée HUD)
+  const w = 190, h = 13, x = Math.round((W - w) / 2), y = H - 46;
   const f = Math.max(0, shipHp) / shipHpMax;
+  const col = f > 0.5 ? '#3ad29f' : (f > 0.25 ? '#ffd166' : '#ff5a5a');
   ctx.save();
-  ctx.globalAlpha = 0.95;
-  ctx.fillStyle = 'rgba(8,12,18,0.8)'; ctx.fillRect(x - 1, y - 1, w + 2, h + 2);
-  ctx.fillStyle = f > 0.5 ? '#3ad29f' : (f > 0.25 ? '#ffd166' : '#ff5a5a');
-  ctx.fillRect(x, y, Math.max(0, Math.round(w * f)), h);
-  ctx.strokeStyle = 'rgba(255,255,255,0.3)'; ctx.lineWidth = 1; ctx.strokeRect(x + 0.5, y + 0.5, w, h);
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = 'rgba(6,10,16,0.88)'; ctx.fillRect(x - 3, y - 3, w + 6, h + 6);
+  ctx.shadowColor = col; ctx.shadowBlur = 10; ctx.fillStyle = col;
+  ctx.fillRect(x, y, Math.max(0, Math.round(w * f)), h); ctx.shadowBlur = 0;
+  ctx.strokeStyle = 'rgba(255,255,255,0.4)'; ctx.lineWidth = 1; ctx.strokeRect(x + 0.5, y + 0.5, w, h);
+  ctx.fillStyle = '#dff'; ctx.font = 'bold 10px system-ui, sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('PV  ' + Math.ceil(Math.max(0, shipHp)) + ' / ' + shipHpMax, x + w / 2, y - 5);
   if (pvFlashT > 0) { ctx.globalAlpha = 0.6 * (pvFlashT / 0.25); ctx.fillStyle = '#fff'; ctx.fillRect(x, y, w, h); }
   ctx.restore();
 }
